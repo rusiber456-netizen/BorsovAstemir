@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника "Добрый Доктор" | Контакты</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="logo/logo.png">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a9fbf;
+            --secondary-color: #ff8c42;
+            --accent-color: #8fc93a;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Шапка */
+        .header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Логотип */
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-color);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Навигация для компьютеров */
+        .desktop-nav {
+            display: none;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .desktop-nav li {
+            margin-left: 20px;
+        }
+
+        .desktop-nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .desktop-nav a:hover, .desktop-nav a.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a8cab;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(74, 159, 191, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu-toggle {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        /* Хлебные крошки */
+        .breadcrumbs {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs span {
+            color: var(--gray-color);
+        }
+
+        /* Герой-секция контактов */
+        .contacts-hero {
+            background: linear-gradient(135deg, rgba(74, 159, 191, 0.1), rgba(143, 201, 58, 0.1));
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .contacts-hero h1 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .contacts-hero p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Основной блок контактов */
+        .contacts-main {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 992px) {
+            .contacts-main {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Карточки контактов */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), #5ab4d4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .contact-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Карта */
+        .map-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            height: 100%;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #e3f2fd, #f0f7fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .map-placeholder h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .map-placeholder p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+
+        /* Часы работы */
+        .hours-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .hours-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .hours-card {
+            padding: 25px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .hours-card.primary {
+            background: linear-gradient(135deg, rgba(74, 159, 191, 0.1), rgba(143, 201, 58, 0.1));
+        }
+
+        .hours-card.secondary {
+            background-color: #f8f9fa;
+        }
+
+        .hours-card-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .hour-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .time {
+            color: var(--gray-color);
+        }
+
+        .emergency-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Форма обратной связи */
+        .contact-form-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-description {
+            color: var(--gray-color);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-label .required {
+            color: #e74c3c;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 159, 191, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-text {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+
+        .form-text.error {
+            color: #e74c3c;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .form-check-input {
+            margin-right: 10px;
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            color: var(--dark-color);
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+
+        .form-check-label a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .form-check-label a:hover {
+            text-decoration: underline;
+        }
+
+        /* FAQ секция */
+        .faq-section {
+            margin-bottom: 40px;
+        }
+
+        .faq-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .faq-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .faq-item.active {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary-color);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--gray-color);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-contacts li, .footer-links li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .footer-contacts i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .dev-info {
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* Сообщения формы */
+        .form-message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        .form-message.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 4px solid #27ae60;
+            color: #27ae60;
+        }
+
+        .form-message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        /* Медиазапросы для компьютеров (от 1200px) */
+        @media (min-width: 1200px) {
+            .desktop-nav {
+                display: block;
+            }
+            
+            .mobile-menu-toggle {
+                display: none;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 767px) {
+            .contacts-hero {
+                padding: 20px;
+            }
+            
+            .contacts-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contacts-hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 20px;
+            }
+            
+            .contact-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        /* Анимации */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Лоадер */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Стили для кнопки вызова карты */
+        .map-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Логотип -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="logo-img">
+                    <span class="logo-text">Добрый Доктор</span>
+                </a>
+            </div>
+
+            <!-- Навигация для компьютеров -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О клинике</a></li>
+                    <li><a href="services.html"><i class="fas fa-stethoscope"></i> Услуги</a></li>
+                    <li><a href="contacts.html" class="active"><i class="fas fa-phone"></i> Контакты</a></li>
+                    <!-- Кнопки авторизации -->
+                    <div class="auth-buttons">
+                        <a href="auth.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Вход</a>
+                        <a href="register.html" class="btn btn-register"><i class="fas fa-user-plus"></i> Регистрация</a>
+                    </div>
+                </ul>
+            </nav>
+
+            <!-- Иконка меню для мобильных -->
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Хлебные крошки -->
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / <span>Контакты</span>
+            </div>
+
+            <!-- Герой-секция -->
+            <section class="contacts-hero fade-in">
+                <h1><i class="fas fa-phone"></i> Контакты ветеринарной клиники</h1>
+                <p>Мы всегда готовы помочь вашему питомцу. Свяжитесь с нами любым удобным способом - по телефону, через форму обратной связи или посетите нашу клинику.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="tel:+78001234567" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Позвонить сейчас
+                    </a>
+                    <a href="#contact-form" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Написать сообщение
+                    </a>
+                </div>
+            </section>
+
+            <!-- Основной блок контактов -->
+            <div class="contacts-main fade-in">
+                <!-- Карточки контактов -->
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3 class="contact-title">Телефоны</h3>
+                        <p class="contact-info">Единый номер для записи и консультаций</p>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 1.4rem; font-weight: 700; color: var(--dark-color); margin-bottom: 5px;">
+                                +7 (800) 123-45-67
+                            </div>
+                            <div style="color: var(--gray-color); font-size: 0.9rem;">
+                                Звонок бесплатный по всей России
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: 600; color: var(--dark-color); margin-bottom: 5px;">
+                                +7 (495) 123-45-67
+                            </div>
+                            <div style="color: var(--gray-color); font-size: 0.9rem;">
+                                Для звонков из Москвы
+                            </div>
+                        </div>
+                        <a href="tel:+78001234567" class="contact-link">
+                            <i class="fas fa-phone"></i> Набрать номер
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="contact-title">Адрес клиники</h3>
+                        <p class="contact-info">Мы находимся в центре Москвы, рядом со станцией метро</p>
+                        <div style="margin-bottom: 15px; text-align: center;">
+                            <div style="font-weight: 600; color: var(--dark-color); margin-bottom: 5px;">
+                                г. Москва, ул. Ветеринарная, д. 15
+                            </div>
+                            <div style="color: var(--gray-color); font-size: 0.9rem;">
+                                Ближайшее метро: "Ветеринарная" (5 минут пешком)
+                            </div>
+                        </div>
+                        <a href="#" class="contact-link" id="openMapBtn">
+                            <i class="fas fa-map"></i> Открыть карту
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-title">Email</h3>
+                        <p class="contact-info">Пишите нам по любым вопросам, мы ответим в течение 24 часов</p>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: 600; color: var(--dark-color); margin-bottom: 5px;">
+                                info@dobrydoctor.ru
+                            </div>
+                            <div style="color: var(--gray-color); font-size: 0.9rem;">
+                                Для общих вопросов и записей
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: 600; color: var(--dark-color); margin-bottom: 5px;">
+                                emergency@dobrydoctor.ru
+                            </div>
+                            <div style="color: var(--gray-color); font-size: 0.9rem;">
+                                Для экстренных случаев
+                            </div>
+                        </div>
+                        <a href="mailto:info@dobrydoctor.ru" class="contact-link">
+                            <i class="fas fa-paper-plane"></i> Написать письмо
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="contact-title">Онлайн-консультация</h3>
+                        <p class="contact-info">Получите консультацию ветеринара онлайн, не выходя из дома</p>
+                        <div style="margin-bottom: 15px;">
+                            <div style="color: var(--gray-color); font-size: 0.9rem; margin-bottom: 10px;">
+                                Доступно через личный кабинет
+                            </div>
+                        </div>
+                        <a href="auth.html" class="contact-link">
+                            <i class="fas fa-user-md"></i> Запросить консультацию
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Карта -->
+                <div class="map-section">
+                    <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Наше расположение</h2>
+                    <div class="map-container" id="mapContainer">
+                        <div class="map-placeholder" id="mapPlaceholder">
+                            <i class="fas fa-map"></i>
+                            <h3>Карта расположения клиники</h3>
+                            <p>Нажмите на кнопку ниже, чтобы открыть интерактивную карту</p>
+                            <button class="btn btn-primary map-btn" id="loadMapBtn">
+                                <i class="fas fa-map"></i> Показать карту
+                            </button>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: var(--border-radius);">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <i class="fas fa-subway" style="color: var(--primary-color);"></i>
+                            <strong>Как добраться:</strong>
+                        </div>
+                        <ul style="color: var(--gray-color); padding-left: 20px; margin: 0;">
+                            <li>Метро "Ветеринарная" - выход №4, 5 минут пешком</li>
+                            <li>Автобусы: 123, 456, 789 - остановка "Ветеринарная улица"</li>
+                            <li>Есть парковка для клиентов (бесплатно первые 2 часа)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Часы работы -->
+            <section class="hours-section fade-in">
+                <h2 class="section-title"><i class="fas fa-clock"></i> Часы работы</h2>
+                <div class="hours-grid">
+                    <div class="hours-card primary">
+                        <h3 class="hours-card-title">
+                            <i class="fas fa-hospital"></i> Основное отделение
+                        </h3>
+                        <div class="hours-list">
+                            <div class="hour-item">
+                                <span class="day">Понедельник - Пятница</span>
+                                <span class="time">9:00 - 21:00</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Суббота</span>
+                                <span class="time">10:00 - 18:00</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Воскресенье</span>
+                                <span class="time">10:00 - 16:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hours-card secondary">
+                        <h3 class="hours-card-title">
+                            <i class="fas fa-ambulance"></i> Экстренная помощь
+                            <span class="emergency-badge">24/7</span>
+                        </h3>
+                        <div class="hours-list">
+                            <div class="hour-item">
+                                <span class="day">Круглосуточно</span>
+                                <span class="time">Без выходных</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Экстренные вызовы</span>
+                                <span class="time">Выезд в течение 30 минут</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Ночная смена</span>
+                                <span class="time">21:00 - 9:00</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background-color: rgba(255, 140, 66, 0.1); border-radius: var(--border-radius);">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                                <i class="fas fa-exclamation-triangle" style="color: var(--secondary-color);"></i>
+                                <strong>Для экстренных случаев:</strong>
+                            </div>
+                            <div style="font-size: 1.2rem; font-weight: 700; color: var(--secondary-color);">
+                                +7 (800) 123-45-67
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Форма обратной связи -->
+            <section class="contact-form-section fade-in" id="contact-form">
+                <h2 class="section-title"><i class="fas fa-envelope"></i> Форма обратной связи</h2>
+                <p class="form-description">
+                    Заполните форму ниже, и мы свяжемся с вами в течение 2 часов. Вы можете задать любой вопрос о работе клиники, 
+                    услугах или записаться на прием. Для срочных вопросов рекомендуем позвонить по телефону.
+                </p>
+                
+                <!-- Сообщения формы -->
+                <div class="form-message" id="formMessage"></div>
+                
+                <form id="contactForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contactName" class="form-label">
+                                Ваше имя <span class="required">*</span>
+                            </label>
+                            <input type="text" id="contactName" name="name" class="form-control" placeholder="Введите ваше имя" required>
+                            <small class="form-text" id="nameError"></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactPhone" class="form-label">
+                                Телефон <span class="required">*</span>
+                            </label>
+                            <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" required>
+                            <small class="form-text" id="phoneError"></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail" class="form-label">
+                                Email <span class="required">*</span>
+                            </label>
+                            <input type="email" id="contactEmail" name="email" class="form-control" placeholder="email@example.com" required>
+                            <small class="form-text" id="emailError"></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject" class="form-label">
+                                Тема обращения
+                            </label>
+                            <select id="contactSubject" name="subject" class="form-control">
+                                <option value="">Выберите тему</option>
+                                <option value="appointment">Запись на прием</option>
+                                <option value="consultation">Консультация врача</option>
+                                <option value="question">Вопрос о услугах</option>
+                                <option value="feedback">Отзыв о клинике</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="contactMessage" class="form-label">
+                                Сообщение <span class="required">*</span>
+                            </label>
+                            <textarea id="contactMessage" name="message" class="form-control form-textarea" 
+                                      placeholder="Опишите ваш вопрос или проблему..." required></textarea>
+                            <small class="form-text" id="messageError"></small>
+                        </div>
+                        
+                        <div class="form-check full-width">
+                            <input type="checkbox" id="contactAgreement" name="agreement" class="form-check-input" required>
+                            <label for="contactAgreement" class="form-check-label">
+                                Я соглашаюсь на обработку моих персональных данных и принимаю 
+                                <a href="#" id="privacyLink">политику конфиденциальности</a> 
+                                <span class="required">*</span>
+                            </label>
+                            <small class="form-text" id="agreementError"></small>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="padding: 15px 40px; font-size: 1.1rem;">
+                            <i class="fas fa-paper-plane"></i> Отправить сообщение
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- FAQ секция -->
+            <section class="faq-section fade-in">
+                <h2 class="faq-title">Часто задаваемые вопросы</h2>
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Как записаться на прием к ветеринару?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Вы можете записаться на прием несколькими способами: позвонить по телефону +7 (800) 123-45-67, 
+                            заполнить форму обратной связи на сайте или воспользоваться личным кабинетом, если вы уже зарегистрированы 
+                            в нашей системе. Для экстренных случаев доступен круглосуточный прием без записи.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Работает ли клиника в выходные и праздничные дни?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Да, клиника работает без выходных. В субботу с 10:00 до 18:00, в воскресенье с 10:00 до 16:00. 
+                            В праздничные дни график работы может меняться, актуальную информацию можно уточнить по телефону. 
+                            Экстренная помощь доступна круглосуточно 365 дней в году.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Есть ли у вас парковка для клиентов?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Да, для наших клиентов предусмотрена бесплатная парковка на территории клиники. Первые 2 часа парковки бесплатно, 
+                            далее по тарифу 100 рублей в час. Количество мест ограничено, при необходимости можно забронировать место 
+                            заранее по телефону.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Можно ли вызвать ветеринара на дом?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Да, мы предоставляем услугу выезда ветеринара на дом. Выезд осуществляется в течение 30-60 минут в зависимости 
+                            от удаленности адреса. Стоимость выезда рассчитывается индивидуально. Для вызова врача на дом позвоните 
+                            по телефону +7 (800) 123-45-67.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Какие документы нужны для первого визита?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            При первом визите рекомендуется иметь при себе ветеринарный паспорт животного (если есть), 
+                            результаты предыдущих анализов и заключения других врачей (при наличии). Если животное не имеет ветеринарного 
+                            паспорта, мы оформим его на месте.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="footer-logo-img">
+                        <span class="footer-logo-text">Ветеринарная клиника "Добрый Доктор"</span>
+                    </div>
+                    <p class="footer-text">Забота о ваших питомцах - наша профессия. Профессиональная ветеринарная помощь 24/7.</p>
+                    <div style="margin-top: 15px; display: flex; gap: 15px;">
+                        <a href="#" style="color: #ddd; font-size: 1.2rem;">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" style="color: #ddd; font-size: 1.2rem;">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" style="color: #ddd; font-size: 1.2rem;">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Экстренные контакты</h3>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-phone"></i> +7 (800) 123-45-67</li>
+                        <li><i class="fas fa-ambulance"></i> Круглосуточная помощь</li>
+                        <li><i class="fas fa-envelope"></i> emergency@dobrydoctor.ru</li>
+                        <li><i class="fas fa-car"></i> Выезд на дом 24/7</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Полезные ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="services.html">Услуги и цены</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="auth.html">Личный кабинет</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2023 Ветеринарная клиника "Добрый Доктор". Все права защищены.</p>
+                <p class="dev-info">Лицензия № ЛО-77-01-012345 | ОГРН 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация мобильного меню
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const desktopNav = document.querySelector('.desktop-nav');
+            
+            if (menuToggle && window.innerWidth < 1200) {
+                menuToggle.addEventListener('click', function() {
+                    if (desktopNav.style.display === 'block') {
+                        desktopNav.style.display = 'none';
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    } else {
+                        desktopNav.style.display = 'block';
+                        menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+                    }
+                });
+                
+                // Скрываем меню при клике на ссылку
+                const navLinks = desktopNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        desktopNav.style.display = 'none';
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+            
+            // Инициализация FAQ
+            initFAQ();
+            
+            // Инициализация карты
+            initMap();
+            
+            // Инициализация формы
+            initContactForm();
+            
+            // Плавная прокрутка
+            initSmoothScroll();
+            
+            // Анимация при прокрутке
+            initScrollAnimations();
+            
+            // Инициализация маски телефона
+            initPhoneMask();
+            
+            // Обновление года в футере
+            updateCopyrightYear();
+            
+            // Функция инициализации FAQ
+            function initFAQ() {
+                const faqItems = document.querySelectorAll('.faq-item');
+                
+                faqItems.forEach(item => {
+                    const question = item.querySelector('.faq-question');
+                    
+                    question.addEventListener('click', function() {
+                        // Закрываем все другие открытые вопросы
+                        faqItems.forEach(otherItem => {
+                            if (otherItem !== item && otherItem.classList.contains('active')) {
+                                otherItem.classList.remove('active');
+                            }
+                        });
+                        
+                        // Переключаем текущий вопрос
+                        item.classList.toggle('active');
+                    });
+                });
+            }
+            
+            // Функция инициализации карты
+            function initMap() {
+                const loadMapBtn = document.getElementById('loadMapBtn');
+                const openMapBtn = document.getElementById('openMapBtn');
+                const mapContainer = document.getElementById('mapContainer');
+                const mapPlaceholder = document.getElementById('mapPlaceholder');
+                
+                if (loadMapBtn) {
+                    loadMapBtn.addEventListener('click', function() {
+                        // Показываем интерактивную карту
+                        showInteractiveMap();
+                    });
+                }
+                
+                if (openMapBtn) {
+                    openMapBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // Показываем интерактивную карту
+                        showInteractiveMap();
+                        
+                        // Прокручиваем к карте
+                        mapContainer.scrollIntoView({ behavior: 'smooth' });
+                    });
+                }
+                
+                function showInteractiveMap() {
+                    // Создаем интерактивную карту (симуляция Яндекс/Google Карт)
+                    mapPlaceholder.style.display = 'none';
+                    
+                    const mapFrame = document.createElement('div');
+                    mapFrame.id = 'interactiveMap';
+                    mapFrame.style.width = '100%';
+                    mapFrame.style.height = '100%';
+                    mapFrame.style.background = 'linear-gradient(135deg, #e3f2fd, #f0f7fa)';
+                    mapFrame.style.display = 'flex';
+                    mapFrame.style.flexDirection = 'column';
+                    mapFrame.style.alignItems = 'center';
+                    mapFrame.style.justifyContent = 'center';
+                    mapFrame.style.position = 'relative';
+                    mapFrame.style.overflow = 'hidden';
+                    
+                    // Создаем элементы карты
+                    mapFrame.innerHTML = `
+                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                            <!-- Горизонтальные линии (улицы) -->
+                            <div style="position: absolute; top: 20%; left: 0; width: 100%; height: 2px; background-color: #ddd;"></div>
+                            <div style="position: absolute; top: 40%; left: 0; width: 100%; height: 2px; background-color: #ddd;"></div>
+                            <div style="position: absolute; top: 60%; left: 0; width: 100%; height: 2px; background-color: #ddd;"></div>
+                            <div style="position: absolute; top: 80%; left: 0; width: 100%; height: 2px; background-color: #ddd;"></div>
+                            
+                            <!-- Вертикальные линии (улицы) -->
+                            <div style="position: absolute; top: 0; left: 25%; width: 2px; height: 100%; background-color: #ddd;"></div>
+                            <div style="position: absolute; top: 0; left: 50%; width: 2px; height: 100%; background-color: #ddd;"></div>
+                            <div style="position: absolute; top: 0; left: 75%; width: 2px; height: 100%; background-color: #ddd;"></div>
+                            
+                            <!-- Метро -->
+                            <div style="position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); 
+                                        width: 40px; height: 40px; background-color: #4a9fbf; border-radius: 50%;
+                                        display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;
+                                        box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 2;">
+                                M
+                            </div>
+                            
+                            <!-- Клиника -->
+                            <div style="position: absolute; top: 60%; left: 60%; transform: translate(-50%, -50%); 
+                                        width: 50px; height: 50px; background-color: var(--primary-color); border-radius: 50%;
+                                        display: flex; align-items: center; justify-content: center; color: white;
+                                        box-shadow: 0 4px 12px rgba(74, 159, 191, 0.4); z-index: 3;
+                                        animation: pulse 2s infinite;">
+                                <i class="fas fa-clinic-medical" style="font-size: 1.5rem;"></i>
+                            </div>
+                            
+                            <!-- Маршрут от метро до клиники -->
+                            <div style="position: absolute; top: 40%; left: 50%; width: 10%; height: 20%; 
+                                        border-right: 3px dashed var(--primary-color); border-bottom: 3px dashed var(--primary-color);
+                                        z-index: 1;"></div>
+                        </div>
+                        
+                        <div style="position: relative; z-index: 4; background-color: white; padding: 20px; border-radius: 8px; 
+                                    box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; max-width: 80%;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; justify-content: center;">
+                                <div style="width: 20px; height: 20px; background-color: var(--primary-color); border-radius: 50%;"></div>
+                                <strong>Ветеринарная клиника "Добрый Доктор"</strong>
+                            </div>
+                            <p style="margin: 0; color: var(--gray-color);">г. Москва, ул. Ветеринарная, д. 15</p>
+                            <p style="margin: 10px 0 0; color: var(--gray-color); font-size: 0.9rem;">
+                                Расстояние от метро: 350 м (5 минут пешком)
+                            </p>
+                        </div>
+                        
+                        <div style="position: absolute; bottom: 20px; right: 20px; z-index: 4;">
+                            <button class="btn btn-outline" id="resetMapBtn" style="padding: 8px 16px; font-size: 0.9rem;">
+                                <i class="fas fa-sync-alt"></i> Сбросить карту
+                            </button>
+                        </div>
+                    `;
+                    
+                    mapContainer.appendChild(mapFrame);
+                    
+                    // Добавляем анимацию пульсации
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes pulse {
+                            0% { transform: translate(-50%, -50%) scale(1); }
+                            50% { transform: translate(-50%, -50%) scale(1.1); }
+                            100% { transform: translate(-50%, -50%) scale(1); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Кнопка сброса карты
+                    document.getElementById('resetMapBtn').addEventListener('click', function() {
+                        mapContainer.removeChild(mapFrame);
+                        mapPlaceholder.style.display = 'flex';
+                    });
+                }
+            }
+            
+            // Функция инициализации формы
+            function initContactForm() {
+                const contactForm = document.getElementById('contactForm');
+                const formMessage = document.getElementById('formMessage');
+                const submitBtn = document.getElementById('submitBtn');
+                
+                if (!contactForm) return;
+                
+                // Валидация в реальном времени
+                const nameInput = document.getElementById('contactName');
+                const phoneInput = document.getElementById('contactPhone');
+                const emailInput = document.getElementById('contactEmail');
+                const messageInput = document.getElementById('contactMessage');
+                const agreementInput = document.getElementById('contactAgreement');
+                
+                nameInput.addEventListener('input', validateName);
+                phoneInput.addEventListener('input', validatePhone);
+                emailInput.addEventListener('input', validateEmail);
+                messageInput.addEventListener('input', validateMessage);
+                agreementInput.addEventListener('change', validateAgreement);
+                
+                // Ссылка на политику конфиденциальности
+                document.getElementById('privacyLink').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showPrivacyPolicyModal();
+                });
+                
+                // Обработка отправки формы
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Скрываем предыдущие сообщения
+                    hideFormMessage();
+                    
+                    // Валидация всех полей
+                    const isNameValid = validateName();
+                    const isPhoneValid = validatePhone();
+                    const isEmailValid = validateEmail();
+                    const isMessageValid = validateMessage();
+                    const isAgreementValid = validateAgreement();
+                    
+                    if (!isNameValid || !isPhoneValid || !isEmailValid || !isMessageValid || !isAgreementValid) {
+                        showFormMessage('Пожалуйста, исправьте ошибки в форме', 'error');
+                        return;
+                    }
+                    
+                    // Показываем индикатор загрузки
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<div class="spinner" style="display: inline-block; width: 20px; height: 20px;"></div> Отправка...';
+                    submitBtn.disabled = true;
+                    
+                    // Имитация отправки на сервер
+                    try {
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+                        
+                        // Получаем данные формы
+                        const formData = {
+                            name: nameInput.value.trim(),
+                            phone: phoneInput.value,
+                            email: emailInput.value.trim(),
+                            subject: document.getElementById('contactSubject').value,
+                            message: messageInput.value.trim(),
+                            agreement: agreementInput.checked,
+                            date: new Date().toISOString()
+                        };
+                        
+                        // Сохраняем в localStorage (для демонстрации)
+                        const messages = JSON.parse(localStorage.getItem('vetClinicMessages') || '[]');
+                        messages.push(formData);
+                        localStorage.setItem('vetClinicMessages', JSON.stringify(messages));
+                        
+                        // Показываем сообщение об успехе
+                        showFormMessage('Ваше сообщение успешно отправлено! Мы свяжемся с вами в течение 2 часов.', 'success');
+                        
+                        // Очищаем форму
+                        contactForm.reset();
+                        
+                        // Обновляем счетчик сообщений у администратора
+                        updateAdminMessageCount();
+                        
+                    } catch (error) {
+                        // Показываем сообщение об ошибке
+                        showFormMessage('Ошибка при отправке сообщения. Пожалуйста, попробуйте позже или позвоните нам.', 'error');
+                        console.error('Ошибка отправки формы:', error);
+                    } finally {
+                        // Восстанавливаем кнопку
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+                
+                // Функции валидации
+                function validateName() {
+                    const name = nameInput.value.trim();
+                    const errorElement = document.getElementById('nameError');
+                    
+                    if (name.length === 0) {
+                        showError(nameInput, errorElement, 'Пожалуйста, введите ваше имя');
+                        return false;
+                    }
+                    
+                    if (!/^[А-Яа-яЁё\s\-]+$/.test(name)) {
+                        showError(nameInput, errorElement, 'Имя должно содержать только кириллические буквы, пробелы и дефисы');
+                        return false;
+                    }
+                    
+                    showSuccess(nameInput, errorElement);
+                    return true;
+                }
+                
+                function validatePhone() {
+                    const phone = phoneInput.value;
+                    const errorElement = document.getElementById('phoneError');
+                    
+                    if (phone.length === 0) {
+                        showError(phoneInput, errorElement, 'Пожалуйста, введите номер телефона');
+                        return false;
+                    }
+                    
+                    // Простая проверка формата телефона
+                    const phoneRegex = /^\+7\s?\(?\d{3}\)?\s?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$/;
+                    if (!phoneRegex.test(phone)) {
+                        showError(phoneInput, errorElement, 'Введите корректный номер телефона в формате +7 (XXX) XXX-XX-XX');
+                        return false;
+                    }
+                    
+                    showSuccess(phoneInput, errorElement);
+                    return true;
+                }
+                
+                function validateEmail() {
+                    const email = emailInput.value.trim();
+                    const errorElement = document.getElementById('emailError');
+                    
+                    if (email.length === 0) {
+                        showError(emailInput, errorElement, 'Пожалуйста, введите email');
+                        return false;
+                    }
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        showError(emailInput, errorElement, 'Введите корректный email адрес');
+                        return false;
+                    }
+                    
+                    showSuccess(emailInput, errorElement);
+                    return true;
+                }
+                
+                function validateMessage() {
+                    const message = messageInput.value.trim();
+                    const errorElement = document.getElementById('messageError');
+                    
+                    if (message.length === 0) {
+                        showError(messageInput, errorElement, 'Пожалуйста, введите ваше сообщение');
+                        return false;
+                    }
+                    
+                    if (message.length < 10) {
+                        showError(messageInput, errorElement, 'Сообщение должно содержать не менее 10 символов');
+                        return false;
+                    }
+                    
+                    showSuccess(messageInput, errorElement);
+                    return true;
+                }
+                
+                function validateAgreement() {
+                    const errorElement = document.getElementById('agreementError');
+                    
+                    if (!agreementInput.checked) {
+                        errorElement.textContent = 'Необходимо согласиться с обработкой персональных данных';
+                        errorElement.classList.add('error');
+                        return false;
+                    }
+                    
+                    errorElement.textContent = '';
+                    errorElement.classList.remove('error');
+                    return true;
+                }
+                
+                function showError(input, errorElement, message) {
+                    input.classList.remove('success');
+                    input.classList.add('error');
+                    errorElement.textContent = message;
+                    errorElement.classList.add('error');
+                }
+                
+                function showSuccess(input, errorElement) {
+                    input.classList.remove('error');
+                    input.classList.add('success');
+                    errorElement.textContent = '';
+                    errorElement.classList.remove('error');
+                }
+                
+                function showFormMessage(message, type) {
+                    formMessage.textContent = message;
+                    formMessage.className = `form-message show ${type}`;
+                    
+                    // Автоматически скрываем через 5 секунд
+                    setTimeout(() => {
+                        formMessage.classList.remove('show');
+                    }, 5000);
+                }
+                
+                function hideFormMessage() {
+                    formMessage.classList.remove('show');
+                }
+                
+                function updateAdminMessageCount() {
+                    // Обновляем счетчик непрочитанных сообщений у администратора
+                    const unreadMessages = JSON.parse(localStorage.getItem('vetClinicUnreadMessages') || '0');
+                    localStorage.setItem('vetClinicUnreadMessages', (parseInt(unreadMessages) + 1).toString());
+                }
+            }
+            
+            // Функция инициализации маски телефона
+            function initPhoneMask() {
+                const phoneInput = document.getElementById('contactPhone');
+                
+                if (phoneInput) {
+                    phoneInput.addEventListener('input', function(e) {
+                        let value = this.value.replace(/\D/g, '');
+                        
+                        if (value.length === 0) {
+                            this.value = '';
+                            return;
+                        }
+                        
+                        if (value[0] === '7' || value[0] === '8') {
+                            value = value.substring(1);
+                        }
+                        
+                        let formattedValue = '+7';
+                        
+                        if (value.length > 0) {
+                            formattedValue += ' (' + value.substring(0, 3);
+                        }
+                        
+                        if (value.length >= 4) {
+                            formattedValue += ') ' + value.substring(3, 6);
+                        }
+                        
+                        if (value.length >= 7) {
+                            formattedValue += '-' + value.substring(6, 8);
+                        }
+                        
+                        if (value.length >= 9) {
+                            formattedValue += '-' + value.substring(8, 10);
+                        }
+                        
+                        this.value = formattedValue;
+                    });
+                }
+            }
+            
+            // Функция показа модального окна политики конфиденциальности
+            function showPrivacyPolicyModal() {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0,0,0,0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                    padding: 20px;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background-color: white;
+                        border-radius: 8px;
+                        max-width: 600px;
+                        width: 100%;
+                        max-height: 80vh;
+                        overflow-y: auto;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    ">
+                        <div style="
+                            padding: 20px;
+                            border-bottom: 1px solid #eee;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                        ">
+                            <h2 style="margin: 0; color: var(--dark-color);">
+                                <i class="fas fa-shield-alt"></i> Политика конфиденциальности
+                            </h2>
+                            <button id="closePrivacyModal" style="
+                                background: none;
+                                border: none;
+                                font-size: 1.5rem;
+                                cursor: pointer;
+                                color: var(--gray-color);
+                            ">&times;</button>
+                        </div>
+                        <div style="padding: 20px; line-height: 1.6; color: var(--gray-color);">
+                            <p>Отправляя форму обратной связи, вы соглашаетесь на обработку ваших персональных данных 
+                            в соответствии с Федеральным законом №152-ФЗ "О персональных данных".</p>
+                            
+                            <p>Мы обязуемся использовать предоставленную информацию исключительно для связи с вами 
+                            по вопросам, связанным с вашим обращением. Ваши данные не будут переданы третьим лицам 
+                            без вашего согласия.</p>
+                            
+                            <p>Если у вас есть вопросы относительно обработки ваших персональных данных, 
+                            вы можете связаться с нами по телефону или email, указанным на сайте.</p>
+                        </div>
+                        <div style="
+                            padding: 20px;
+                            border-top: 1px solid #eee;
+                            text-align: right;
+                        ">
+                            <button id="agreePrivacyBtn" style="
+                                padding: 10px 20px;
+                                background-color: var(--primary-color);
+                                color: white;
+                                border: none;
+                                border-radius: 4px;
+                                cursor: pointer;
+                                font-weight: 600;
+                            ">
+                                <i class="fas fa-check"></i> Понятно
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Закрытие модального окна
+                modal.querySelector('#closePrivacyModal').addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+                
+                modal.querySelector('#agreePrivacyBtn').addEventListener('click', function() {
+                    document.getElementById('contactAgreement').checked = true;
+                    validateAgreement();
+                    document.body.removeChild(modal);
+                });
+                
+                // Закрытие при клике на фон
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            }
+            
+            // Функция инициализации плавной прокрутки
+            function initSmoothScroll() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+            
+            // Функция инициализации анимаций при прокрутке
+            function initScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, observerOptions);
+                
+                // Наблюдаем за всеми секциями
+                document.querySelectorAll('section').forEach(section => {
+                    observer.observe(section);
+                });
+            }
+            
+            // Функция обновления года в футере
+            function updateCopyrightYear() {
+                const copyrightElement = document.querySelector('.copyright');
+                if (copyrightElement) {
+                    const currentYear = new Date().getFullYear();
+                    copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2023', currentYear);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

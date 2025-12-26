@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника "Добрый Доктор" | Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="logo/logo.png">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Логотип -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo/logo.png"  class="logo-img">
+                    <span class="logo-text">Добрый Доктор</span>
+                </a>
+            </div>
+
+            <!-- Навигация для компьютеров -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О клинике</a></li>
+                    <li><a href="services.html"><i class="fas fa-stethoscope"></i> Услуги</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-phone"></i> Контакты</a></li>
+                    <!-- Кнопки авторизации для гостей -->
+                    <div class="auth-buttons">
+                        <a href="auth.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Вход</a>
+                        <a href="register.html" class="btn btn-register"><i class="fas fa-user-plus"></i> Регистрация</a>
+                    </div>
+                </ul>
+            </nav>
+
+            <!-- Иконка меню для мобильных -->
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container main-container">
+            <!-- Вертикальное меню для смартфонов (скрыто на компьютерах) -->
+            <aside class="vertical-menu mobile-menu">
+                <nav>
+                    <ul>
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="#"><i class="fas fa-info-circle"></i> О клинике</a></li>
+            <li><a href="#"><i class="fas fa-stethoscope"></i> Услуги</a></li>
+            <li><a href="#"><i class="fas fa-user-md"></i> Врачи</a></li>
+            <li><a href="#"><i class="fas fa-phone"></i> Контакты</a></li>
+            <li class="divider"></li>
+            <!-- Для авторизованных пользователей эти пункты будут показаны динамически -->
+            <li class="auth-item guest-only"><a href="auth.html"><i class="fas fa-sign-in-alt"></i> Вход</a></li>
+            <li class="auth-item guest-only"><a href="register.html"><i class="fas fa-user-plus"></i> Регистрация</a></li>
+            <li class="auth-item user-only hidden"><a href="cabinet.html"><i class="fas fa-user"></i> Личный кабинет</a></li>
+            <li class="auth-item user-only hidden"><a href="#"><i class="fas fa-plus-circle"></i> Создать заявку</a></li>
+            <li class="auth-item user-only hidden"><a href="#"><i class="fas fa-sign-out-alt"></i> Выход</a></li>
+            <li class="auth-item admin-only hidden"><a href="admin.html"><i class="fas fa-cogs"></i> Панель управления</a></li>
+        </ul>
+                </nav>
+            </aside>
+
+            <!-- Контентная область -->
+            <div class="content">
+                <!-- Приветственный блок -->
+                <section class="hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Забота о ваших питомцах – наша миссия</h1>
+                        <p class="hero-text">Профессиональная ветеринарная помощь 24/7. Диагностика, лечение, операции и профилактика заболеваний.</p>
+                        <div class="hero-buttons">
+                            <a href="tel:+78001234567" class="btn btn-primary"><i class="fas fa-phone"></i> Позвонить сейчас</a>
+                            <a href="#news" class="btn btn-secondary"><i class="fas fa-newspaper"></i> Последние новости</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1579168765467-3b235f938439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ветеринар с собакой">
+                    </div>
+                </section>
+
+                <!-- Счетчик посетителей -->
+                <section class="counter-section">
+                    <div class="counter-card">
+                        <div class="counter-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="counter-content">
+                            <h3 class="counter-title">Посетителей на сайте</h3>
+                            <div class="counter-value" id="visitor-counter">0</div>
+                            <p class="counter-text">Мы рады каждому визиту!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Блок с последними новостями -->
+                <section class="news-section" id="news">
+                    <h2 class="section-title">Последние новости клиники</h2>
+                    <div class="news-grid">
+                        <!-- Новость 1 -->
+                        <article class="news-card">
+                            <div class="news-image-container">
+                                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Вакцинация животных" 
+                                     class="news-image">
+                                <div class="news-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-date"><i class="far fa-calendar"></i> 15.10.2023</span>
+                                    <span class="news-category"><i class="fas fa-tag"></i> Вакцинация</span>
+                                </div>
+                                <h3 class="news-title">Осенняя вакцинация от бешенства</h3>
+                                <p class="news-excerpt">С 1 октября по 30 ноября проводим осеннюю кампанию по вакцинации домашних животных от бешенства со скидкой 20%.</p>
+                            </div>
+                        </article>
+
+                        <!-- Новость 2 -->
+                        <article class="news-card">
+                            <div class="news-image-container">
+                                <img src="https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Новый врач в клинике" 
+                                     class="news-image">
+                                <div class="news-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-date"><i class="far fa-calendar"></i> 10.10.2023</span>
+                                    <span class="news-category"><i class="fas fa-tag"></i> Кадры</span>
+                                </div>
+                                <h3 class="news-title">Новый хирург в нашей команде</h3>
+                                <p class="news-excerpt">Рады сообщить, что к нашей команде присоединился доктор Иванов - хирург с 10-летним опытом работы.</p>
+                            </div>
+                        </article>
+
+                        <!-- Новость 3 -->
+                        <article class="news-card">
+                            <div class="news-image-container">
+                                <img src="https://images.unsplash.com/photo-1596273315327-5f059e2194c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Новое оборудование" 
+                                     class="news-image">
+                                <div class="news-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-date"><i class="far fa-calendar"></i> 05.10.2023</span>
+                                    <span class="news-category"><i class="fas fa-tag"></i> Оборудование</span>
+                                </div>
+                                <h3 class="news-title">Новый аппарат УЗИ</h3>
+                                <p class="news-excerpt">Мы обновили оборудование! Теперь в клинике доступно УЗИ-исследование экспертного класса для точной диагностики.</p>
+                            </div>
+                        </article>
+
+                        <!-- Новость 4 -->
+                        <article class="news-card">
+                            <div class="news-image-container">
+                                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Акция для владельцев кошек" 
+                                     class="news-image">
+                                <div class="news-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-date"><i class="far fa-calendar"></i> 01.10.2023</span>
+                                    <span class="news-category"><i class="fas fa-tag"></i> Акции</span>
+                                </div>
+                                <h3 class="news-title">Месяц заботы о кошках</h3>
+                                <p class="news-excerpt">Весь октябрь скидка 15% на все процедуры для кошек. Проведите комплексное обследование вашего питомца по выгодной цене!</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Информационный блок -->
+                <section class="info-section">
+                    <h2 class="section-title">Почему выбирают нашу клинику?</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3 class="info-title">Работаем 24/7</h3>
+                            <p class="info-text">Круглосуточная помощь в экстренных случаях. Всегда готовы помочь вашему питомцу.</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3 class="info-title">Опытные врачи</h3>
+                            <p class="info-text">В нашей команде работают специалисты с высшим образованием и многолетним опытом.</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-medkit"></i>
+                            </div>
+                            <h3 class="info-title">Современное оборудование</h3>
+                            <p class="info-text">Используем передовое диагностическое и хирургическое оборудование европейского качества.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="footer-logo-img">
+                        <span class="footer-logo-text">Ветеринарная клиника "Добрый Доктор"</span>
+                    </div>
+                    <p class="footer-text">Забота о ваших питомцах с 2010 года. Профессиональная ветеринарная помощь.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Ветеринарная, д. 15</li>
+                        <li><i class="fas fa-phone"></i> +7 (800) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@dobrydoctor.ru</li>
+                        <li><i class="fas fa-clock"></i> Круглосуточно, без выходных</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="#">О клинике</a></li>
+                        <li><a href="#">Услуги и цены</a></li>
+                        <li><a href="#">Наши врачи</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2023 Ветеринарная клиника "Добрый Доктор". Все права защищены.</p>
+                <p class="dev-info">Разработано в учебных целях</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+</body>
+</html>

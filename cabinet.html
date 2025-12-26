@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника "Добрый Доктор" | Личный кабинет</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="logo/logo.png">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a9fbf;
+            --secondary-color: #ff8c42;
+            --accent-color: #8fc93a;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --danger-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Шапка */
+        .header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Логотип */
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-color);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Информация пользователя */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #5ab4d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .user-details {
+            display: none;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .user-role {
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+
+        .logout-btn {
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 2px solid var(--danger-color);
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .cabinet-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Боковое меню */
+        .cabinet-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            order: 2;
+        }
+
+        @media (min-width: 992px) {
+            .cabinet-container {
+                flex-direction: row;
+            }
+            
+            .cabinet-sidebar {
+                width: 250px;
+                order: 1;
+            }
+            
+            .cabinet-content {
+                flex: 1;
+                order: 2;
+            }
+        }
+
+        .user-profile-card {
+            padding: 25px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), #5ab4d4);
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .cabinet-menu {
+            padding: 20px 0;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            margin-bottom: 5px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: var(--transition);
+            gap: 12px;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-link:hover, .menu-link.active {
+            background-color: #f0f7fa;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .menu-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Основной контент */
+        .cabinet-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .content-header {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .content-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a8cab;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d68910;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* Контентные блоки */
+        .content-body {
+            padding: 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Статистика */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .stats-cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.new {
+            background: linear-gradient(135deg, var(--primary-color), #5ab4d4);
+        }
+
+        .stat-icon.in-progress {
+            background: linear-gradient(135deg, var(--warning-color), #f1c40f);
+        }
+
+        .stat-icon.resolved {
+            background: linear-gradient(135deg, var(--success-color), #2ecc71);
+        }
+
+        .stat-icon.rejected {
+            background: linear-gradient(135deg, var(--danger-color), #e74c3c);
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        /* Таблица заявок */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .data-table th {
+            background-color: #f8f9fa;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark-color);
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Статусы заявок */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-new {
+            background-color: rgba(74, 159, 191, 0.1);
+            color: var(--primary-color);
+        }
+
+        .status-in-progress {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning-color);
+        }
+
+        .status-resolved {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-rejected {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+
+        /* Действия */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-btn.view {
+            background-color: rgba(74, 159, 191, 0.1);
+            color: var(--primary-color);
+        }
+
+        .action-btn.view:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .action-btn.delete {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+
+        .action-btn.delete:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        /* Фильтры */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: var(--border-radius);
+            background-color: white;
+            font-size: 0.9rem;
+            min-width: 150px;
+        }
+
+        /* Форма создания заявки */
+        .request-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group label .required {
+            color: var(--danger-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 159, 191, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-text {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+
+        .form-text.error {
+            color: var(--danger-color);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* Профиль пользователя */
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 600px;
+        }
+
+        @media (min-width: 768px) {
+            .profile-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .info-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+        }
+
+        .info-card-title {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .info-value {
+            color: var(--gray-color);
+        }
+
+        /* Пустые состояния */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-color);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-size: 1.5rem;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-contacts li, .footer-links li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .footer-contacts i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .dev-info {
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* Медиазапросы для компьютеров (от 1200px) */
+        @media (min-width: 1200px) {
+            .user-details {
+                display: block;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 767px) {
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .content-actions {
+                width: 100%;
+            }
+            
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-select {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Анимация загрузки */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Сообщения */
+        .message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 4px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Логотип -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="logo-img">
+                    <span class="logo-text">Добрый Доктор</span>
+                </a>
+            </div>
+
+            <!-- Информация пользователя -->
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">И</div>
+                <div class="user-details">
+                    <div class="user-name" id="userName">Иван Иванов</div>
+                    <div class="user-role">Пользователь</div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Выход
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container cabinet-container">
+            <!-- Боковое меню -->
+            <aside class="cabinet-sidebar">
+                <!-- Карточка профиля -->
+                <div class="user-profile-card">
+                    <div class="profile-avatar" id="profileAvatar">И</div>
+                    <div class="profile-name" id="profileName">Иван Иванов</div>
+                    <div class="profile-email" id="profileEmail">ivan@example.com</div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="totalRequests">0</span>
+                            <span class="stat-label">Заявок</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="activeRequests">0</span>
+                            <span class="stat-label">Активных</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Меню -->
+                <nav class="cabinet-menu">
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <a href="#dashboard" class="menu-link active" data-tab="dashboard-tab">
+                                <i class="fas fa-tachometer-alt"></i> Обзор
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#requests" class="menu-link" data-tab="requests-tab">
+                                <i class="fas fa-list"></i> Мои заявки
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#new-request" class="menu-link" data-tab="new-request-tab">
+                                <i class="fas fa-plus-circle"></i> Новая заявка
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#profile" class="menu-link" data-tab="profile-tab">
+                                <i class="fas fa-user"></i> Мой профиль
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#pets" class="menu-link" data-tab="pets-tab">
+                                <i class="fas fa-paw"></i> Мои питомцы
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#history" class="menu-link" data-tab="history-tab">
+                                <i class="fas fa-history"></i> История посещений
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Основной контент -->
+            <div class="cabinet-content">
+                <!-- Заголовок контента -->
+                <div class="content-header">
+                    <div class="content-title">
+                        <i class="fas fa-tachometer-alt"></i> Обзор личного кабинета
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-primary" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i> Обновить
+                        </button>
+                        <a href="#new-request" class="btn btn-success" data-tab="new-request-tab">
+                            <i class="fas fa-plus"></i> Создать заявку
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Тело контента -->
+                <div class="content-body">
+                    <!-- Сообщения -->
+                    <div class="message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> <span id="successMessageText"></span>
+                    </div>
+                    
+                    <div class="message error" id="errorMessage">
+                        <i class="fas fa-exclamation-circle"></i> <span id="errorMessageText"></span>
+                    </div>
+
+                    <!-- Вкладка "Обзор" -->
+                    <div class="tab-content active" id="dashboard-tab">
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon new">
+                                    <i class="fas fa-plus-circle"></i>
+                                </div>
+                                <div class="stat-title">Новые заявки</div>
+                                <div class="stat-value" id="newRequestsCount">0</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon in-progress">
+                                    <i class="fas fa-spinner"></i>
+                                </div>
+                                <div class="stat-title">В обработке</div>
+                                <div class="stat-value" id="inProgressRequestsCount">0</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon resolved">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-title">Решено</div>
+                                <div class="stat-value" id="resolvedRequestsCount">0</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon rejected">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="stat-title">Отклонено</div>
+                                <div class="stat-value" id="rejectedRequestsCount">0</div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 30px 0 15px; color: var(--dark-color);">
+                            <i class="fas fa-clock"></i> Последние заявки
+                        </h3>
+                        <div class="table-container">
+                            <table class="data-table" id="recentRequestsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Дата</th>
+                                        <th>Название</th>
+                                        <th>Категория</th>
+                                        <th>Статус</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentRequestsTableBody">
+                                    <!-- Данные будут добавлены через JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Пустое состояние -->
+                        <div class="empty-state" id="noRecentRequestsMessage" style="display: none;">
+                            <i class="fas fa-inbox"></i>
+                            <h3>Заявок пока нет</h3>
+                            <p>Создайте свою первую заявку, чтобы получить помощь для вашего питомца</p>
+                            <a href="#new-request" class="btn btn-primary" data-tab="new-request-tab" style="margin-top: 20px;">
+                                <i class="fas fa-plus"></i> Создать заявку
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 40px; padding: 20px; background-color: #f8f9fa; border-radius: var(--border-radius);">
+                            <h4 style="margin-bottom: 15px; color: var(--dark-color); display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-lightbulb"></i> Полезная информация
+                            </h4>
+                            <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+                                <div style="display: flex; gap: 15px; align-items: flex-start;">
+                                    <div style="color: var(--primary-color); font-size: 1.2rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Экстренная помощь:</strong> +7 (800) 123-45-67
+                                        <p style="margin: 5px 0 0; color: var(--gray-color); font-size: 0.9rem;">
+                                            Круглосуточная служба для срочных случаев
+                                        </p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 15px; align-items: flex-start;">
+                                    <div style="color: var(--primary-color); font-size: 1.2rem;">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Статус заявки:</strong> Отслеживайте статус ваших заявок в реальном времени
+                                        <p style="margin: 5px 0 0; color: var(--gray-color); font-size: 0.9rem;">
+                                            Администратор обновляет статус в течение 24 часов
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Мои заявки" -->
+                    <div class="tab-content" id="requests-tab">
+                        <!-- Фильтры -->
+                        <div class="filters">
+                            <div class="filter-group">
+                                <label for="statusFilter">Статус заявки</label>
+                                <select class="filter-select" id="statusFilter">
+                                    <option value="all">Все статусы</option>
+                                    <option value="Новая">Новые</option>
+                                    <option value="В обработке">В обработке</option>
+                                    <option value="Решена">Решенные</option>
+                                    <option value="Отклонена">Отклоненные</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="dateFilter">Дата</label>
+                                <select class="filter-select" id="dateFilter">
+                                    <option value="all">За все время</option>
+                                    <option value="today">Сегодня</option>
+                                    <option value="week">За неделю</option>
+                                    <option value="month">За месяц</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Таблица заявок -->
+                        <div class="table-container">
+                            <table class="data-table" id="requestsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Дата</th>
+                                        <th>Название</th>
+                                        <th>Категория</th>
+                                        <th>Описание</th>
+                                        <th>Статус</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Данные будут добавлены через JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Пустое состояние -->
+                        <div class="empty-state" id="noRequestsMessage" style="display: none;">
+                            <i class="fas fa-inbox"></i>
+                            <h3>Заявок не найдено</h3>
+                            <p>Создайте свою первую заявку или измените параметры фильтрации</p>
+                            <a href="#new-request" class="btn btn-primary" data-tab="new-request-tab" style="margin-top: 20px;">
+                                <i class="fas fa-plus"></i> Создать заявку
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Новая заявка" -->
+                    <div class="tab-content" id="new-request-tab">
+                        <h3 style="margin-bottom: 20px; color: var(--dark-color);">
+                            <i class="fas fa-plus-circle"></i> Создание новой заявки
+                        </h3>
+                        <p style="color: var(--gray-color); margin-bottom: 30px;">
+                            Заполните форму ниже для создания заявки на ветеринарную помощь. 
+                            Все поля обязательны для заполнения.
+                        </p>
+                        
+                        <form id="newRequestForm" class="request-form">
+                            <div class="form-group">
+                                <label for="requestTitle">
+                                    Название заявки <span class="required">*</span>
+                                </label>
+                                <input type="text" id="requestTitle" name="title" class="form-control" 
+                                       placeholder="Введите краткое название проблемы" required>
+                                <small class="form-text" id="titleError"></small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="requestDescription">
+                                    Описание проблемы <span class="required">*</span>
+                                </label>
+                                <textarea id="requestDescription" name="description" class="form-control form-textarea" 
+                                          placeholder="Подробно опишите проблему вашего питомца: симптомы, длительность, поведение и т.д." 
+                                          required></textarea>
+                                <small class="form-text" id="descriptionError"></small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="requestCategory">
+                                    Категория <span class="required">*</span>
+                                </label>
+                                <select id="requestCategory" name="category" class="form-control" required>
+                                    <option value="">Выберите категорию</option>
+                                    <!-- Категории будут добавлены через JavaScript -->
+                                </select>
+                                <small class="form-text" id="categoryError"></small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petSelect">
+                                    Питомец <span class="required">*</span>
+                                </label>
+                                <select id="petSelect" name="petId" class="form-control" required>
+                                    <option value="">Выберите питомца</option>
+                                    <!-- Питомцы будут добавлены через JavaScript -->
+                                </select>
+                                <small class="form-text" id="petError"></small>
+                                <div style="margin-top: 10px;">
+                                    <a href="#" class="btn btn-outline" id="addPetBtn" style="padding: 5px 10px; font-size: 0.9rem;">
+                                        <i class="fas fa-plus"></i> Добавить нового питомца
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="urgencyLevel">
+                                    Срочность
+                                </label>
+                                <select id="urgencyLevel" name="urgency" class="form-control">
+                                    <option value="normal">Обычная</option>
+                                    <option value="high">Высокая</option>
+                                    <option value="emergency">Экстренная</option>
+                                </select>
+                                <small class="form-text">Экстренные заявки обрабатываются в первую очередь</small>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 30px;">
+                                <button type="submit" class="btn btn-primary" id="submitRequestBtn" style="padding: 15px 40px; font-size: 1.1rem;">
+                                    <i class="fas fa-paper-plane"></i> Отправить заявку
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Вкладка "Мой профиль" -->
+                    <div class="tab-content" id="profile-tab">
+                        <h3 style="margin-bottom: 20px; color: var(--dark-color);">
+                            <i class="fas fa-user"></i> Информация о профиле
+                        </h3>
+                        
+                        <div class="profile-info">
+                            <div class="info-card">
+                                <h4 class="info-card-title">
+                                    <i class="fas fa-id-card"></i> Основная информация
+                                </h4>
+                                <div class="info-item">
+                                    <span class="info-label">ФИО:</span>
+                                    <span class="info-value" id="profileFullName">Иван Иванов</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Логин:</span>
+                                    <span class="info-value" id="profileUsername">ivanov</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Email:</span>
+                                    <span class="info-value" id="profileUserEmail">ivan@example.com</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Телефон:</span>
+                                    <span class="info-value" id="profilePhone">+7 (900) 123-45-67</span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <h4 class="info-card-title">
+                                    <i class="fas fa-calendar-alt"></i> Статистика
+                                </h4>
+                                <div class="info-item">
+                                    <span class="info-label">Дата регистрации:</span>
+                                    <span class="info-value" id="profileRegDate">01.10.2023</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Всего заявок:</span>
+                                    <span class="info-value" id="profileTotalRequests">5</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Активных заявок:</span>
+                                    <span class="info-value" id="profileActiveRequests">2</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Решенных заявок:</span>
+                                    <span class="info-value" id="profileResolvedRequests">3</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 30px; text-align: center;">
+                            <button class="btn btn-primary" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Редактировать профиль
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Мои питомцы" -->
+                    <div class="tab-content" id="pets-tab">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                            <h3 style="margin: 0; color: var(--dark-color);">
+                                <i class="fas fa-paw"></i> Мои питомцы
+                            </h3>
+                            <button class="btn btn-success" id="addNewPetBtn">
+                                <i class="fas fa-plus"></i> Добавить питомца
+                            </button>
+                        </div>
+                        
+                        <div id="petsList" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                            <!-- Питомцы будут добавлены через JavaScript -->
+                        </div>
+                        
+                        <!-- Пустое состояние -->
+                        <div class="empty-state" id="noPetsMessage" style="display: none;">
+                            <i class="fas fa-paw"></i>
+                            <h3>Питомцев пока нет</h3>
+                            <p>Добавьте информацию о ваших питомцах для быстрого создания заявок</p>
+                            <button class="btn btn-primary" id="addFirstPetBtn" style="margin-top: 20px;">
+                                <i class="fas fa-plus"></i> Добавить первого питомца
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "История посещений" -->
+                    <div class="tab-content" id="history-tab">
+                        <h3 style="margin-bottom: 20px; color: var(--dark-color);">
+                            <i class="fas fa-history"></i> История посещений
+                        </h3>
+                        
+                        <div class="table-container">
+                            <table class="data-table" id="historyTable">
+                                <thead>
+                                    <tr>
+                                        <th>Дата</th>
+                                        <th>Услуга</th>
+                                        <th>Питомец</th>
+                                        <th>Врач</th>
+                                        <th>Диагноз</th>
+                                        <th>Рекомендации</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <!-- Данные будут добавлены через JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Пустое состояние -->
+                        <div class="empty-state" id="noHistoryMessage" style="display: none;">
+                            <i class="fas fa-history"></i>
+                            <h3>История посещений пуста</h3>
+                            <p>Здесь будет отображаться история посещений ваших питомцев</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно просмотра заявки -->
+    <div class="modal" id="viewRequestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-eye"></i> Просмотр заявки #<span id="modalRequestId"></span>
+                </div>
+                <button class="modal-close" id="closeViewModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="requestDetailsContent">
+                    <!-- Контент будет добавлен через JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="closeViewModalBtn">Закрыть</button>
+                <button class="btn btn-danger" id="deleteRequestBtn" style="display: none;">
+                    <i class="fas fa-trash"></i> Удалить заявку
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления питомца -->
+    <div class="modal" id="addPetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-plus"></i> Добавление нового питомца
+                </div>
+                <button class="modal-close" id="closePetModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addPetForm">
+                    <div class="form-group">
+                        <label for="petName">
+                            Кличка питомца <span class="required">*</span>
+                        </label>
+                        <input type="text" id="petName" name="name" class="form-control" 
+                               placeholder="Введите кличку питомца" required>
+                        <small class="form-text" id="petNameError"></small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petType">
+                            Вид животного <span class="required">*</span>
+                        </label>
+                        <select id="petType" name="type" class="form-control" required>
+                            <option value="">Выберите вид</option>
+                            <option value="dog">Собака</option>
+                            <option value="cat">Кошка</option>
+                            <option value="bird">Птица</option>
+                            <option value="rodent">Грызун</option>
+                            <option value="reptile">Рептилия</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <small class="form-text" id="petTypeError"></small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petBreed">
+                            Порода
+                        </label>
+                        <input type="text" id="petBreed" name="breed" class="form-control" 
+                               placeholder="Введите породу (если известна)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petAge">
+                            Возраст (лет)
+                        </label>
+                        <input type="number" id="petAge" name="age" class="form-control" 
+                               min="0" max="50" step="0.5" placeholder="Возраст питомца">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petWeight">
+                            Вес (кг)
+                        </label>
+                        <input type="number" id="petWeight" name="weight" class="form-control" 
+                               min="0" step="0.1" placeholder="Вес питомца">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petColor">
+                            Окрас
+                        </label>
+                        <input type="text" id="petColor" name="color" class="form-control" 
+                               placeholder="Окрас питомца">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelPetBtn">Отмена</button>
+                <button class="btn btn-primary" id="savePetBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения удаления -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-exclamation-triangle"></i> Подтверждение удаления
+                </div>
+                <button class="modal-close" id="closeConfirmModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Вы уверены, что хотите удалить эту заявку? Это действие нельзя отменить.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelConfirmBtn">Отмена</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="footer-logo-img">
+                        <span class="footer-logo-text">Ветеринарная клиника "Добрый Доктор"</span>
+                    </div>
+                    <p class="footer-text">Личный кабинет для управления заявками и питомцами. Всегда готовы помочь!</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-phone"></i> +7 (800) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@dobrydoctor.ru</li>
+                        <li><i class="fas fa-clock"></i> Круглосуточно</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Ветеринарная, д. 15</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="auth.html">Вход в систему</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2023 Ветеринарная клиника "Добрый Доктор". Все права защищены.</p>
+                <p class="dev-info">Личный кабинет пользователя</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверка авторизации
+            checkAuth();
+            
+            // Инициализация данных
+            initializeData();
+            
+            // Инициализация UI элементов
+            initializeUI();
+            
+            // Загрузка данных пользователя
+            loadUserData();
+            
+            // Загрузка заявок
+            loadRequests();
+            
+            // Загрузка категорий
+            loadCategories();
+            
+            // Загрузка питомцев
+            loadPets();
+            
+            // Загрузка истории
+            loadHistory();
+            
+            // Функция проверки авторизации
+            function checkAuth() {
+                const isLoggedIn = localStorage.getItem('vetClinicLoggedIn') === 'true';
+                const userRole = localStorage.getItem('vetClinicUserRole');
+                
+                if (!isLoggedIn || userRole !== 'user') {
+                    // Если не авторизован или не пользователь, перенаправляем на главную
+                    alert('Для доступа к личному кабинету необходимо войти в систему');
+                    window.location.href = 'auth.html';
+                }
+            }
+            
+            // Инициализация данных
+            function initializeData() {
+                // Инициализация заявок, если их нет
+                if (!localStorage.getItem('vetClinicRequests')) {
+                    // Создаем тестовые заявки для текущего пользователя
+                    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                    const userId = currentUser.id || 2;
+                    
+                    const sampleRequests = [
+                        {
+                            id: 1,
+                            userId: userId,
+                            userName: currentUser.fullName || 'Иван Иванов',
+                            title: 'Консультация по вакцинации щенка',
+                            description: 'Требуется консультация по графику вакцинации для щенка 3 месяцев',
+                            categoryId: 1,
+                            categoryName: 'Консультация',
+                            petId: 1,
+                            petName: 'Барсик',
+                            status: 'Новая',
+                            urgency: 'normal',
+                            createdAt: new Date().toISOString(),
+                            resolvedAt: null,
+                            rejectionReason: null
+                        },
+                        {
+                            id: 2,
+                            userId: userId,
+                            userName: currentUser.fullName || 'Иван Иванов',
+                            title: 'Плановый осмотр кота',
+                            description: 'Необходимо провести плановый осмотр и чистку зубов',
+                            categoryId: 2,
+                            categoryName: 'Осмотр',
+                            petId: 2,
+                            petName: 'Мурзик',
+                            status: 'В обработке',
+                            urgency: 'normal',
+                            createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                            resolvedAt: null,
+                            rejectionReason: null
+                        },
+                        {
+                            id: 3,
+                            userId: userId,
+                            userName: currentUser.fullName || 'Иван Иванов',
+                            title: 'Лечение аллергии у собаки',
+                            description: 'Собаке 5 лет, появилась аллергическая реакция на коже',
+                            categoryId: 3,
+                            categoryName: 'Лечение',
+                            petId: 3,
+                            petName: 'Шарик',
+                            status: 'Решена',
+                            urgency: 'high',
+                            createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+                            resolvedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                            rejectionReason: null
+                        }
+                    ];
+                    localStorage.setItem('vetClinicRequests', JSON.stringify(sampleRequests));
+                }
+                
+                // Инициализация питомцев, если их нет
+                if (!localStorage.getItem('vetClinicPets')) {
+                    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                    const userId = currentUser.id || 2;
+                    
+                    const samplePets = [
+                        {
+                            id: 1,
+                            userId: userId,
+                            name: 'Барсик',
+                            type: 'cat',
+                            typeName: 'Кошка',
+                            breed: 'Британская',
+                            age: 3,
+                            weight: 5.2,
+                            color: 'Серый',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            id: 2,
+                            userId: userId,
+                            name: 'Мурзик',
+                            type: 'cat',
+                            typeName: 'Кошка',
+                            breed: 'Дворовой',
+                            age: 5,
+                            weight: 4.8,
+                            color: 'Рыжий',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            id: 3,
+                            userId: userId,
+                            name: 'Шарик',
+                            type: 'dog',
+                            typeName: 'Собака',
+                            breed: 'Лабрадор',
+                            age: 5,
+                            weight: 28.5,
+                            color: 'Золотистый',
+                            createdAt: new Date().toISOString()
+                        }
+                    ];
+                    localStorage.setItem('vetClinicPets', JSON.stringify(samplePets));
+                }
+                
+                // Инициализация истории посещений, если её нет
+                if (!localStorage.getItem('vetClinicHistory')) {
+                    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                    const userId = currentUser.id || 2;
+                    
+                    const sampleHistory = [
+                        {
+                            id: 1,
+                            userId: userId,
+                            petId: 3,
+                            petName: 'Шарик',
+                            service: 'Лечение аллергии',
+                            doctor: 'Иванов Иван',
+                            diagnosis: 'Аллергический дерматит',
+                            recommendations: 'Сменить корм, обрабатывать кожу мазью 2 раза в день',
+                            date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+                        },
+                        {
+                            id: 2,
+                            userId: userId,
+                            petId: 1,
+                            petName: 'Барсик',
+                            service: 'Вакцинация',
+                            doctor: 'Петрова Мария',
+                            diagnosis: 'Здоров',
+                            recommendations: 'Следующая вакцинация через год',
+                            date: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
+                        }
+                    ];
+                    localStorage.setItem('vetClinicHistory', JSON.stringify(sampleHistory));
+                }
+            }
+            
+            // Инициализация UI элементов
+            function initializeUI() {
+                // Переключение вкладок в меню
+                document.querySelectorAll('.menu-link').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        const tabId = this.getAttribute('data-tab');
+                        
+                        // Убираем активный класс у всех ссылок
+                        document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                        
+                        // Добавляем активный класс текущей ссылке
+                        this.classList.add('active');
+                        
+                        // Скрываем все вкладки
+                        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                        
+                        // Показываем выбранную вкладку
+                        document.getElementById(tabId).classList.add('active');
+                        
+                        // Обновляем заголовок
+                        updateContentTitle(this);
+                    });
+                });
+                
+                // Кнопки в заголовке контента
+                document.getElementById('refreshBtn').addEventListener('click', function() {
+                    loadUserData();
+                    loadRequests();
+                    showMessage('Данные обновлены', 'success');
+                });
+                
+                // Ссылки для создания заявки
+                document.querySelectorAll('[data-tab="new-request-tab"]').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        // Активируем вкладку "Новая заявка"
+                        document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                        document.querySelector('[data-tab="new-request-tab"]').classList.add('active');
+                        
+                        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                        document.getElementById('new-request-tab').classList.add('active');
+                        
+                        updateContentTitle(document.querySelector('[data-tab="new-request-tab"]'));
+                    });
+                });
+                
+                // Фильтры заявок
+                document.getElementById('statusFilter').addEventListener('change', loadRequests);
+                document.getElementById('dateFilter').addEventListener('change', loadRequests);
+                
+                // Кнопка выхода
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+                
+                // Форма создания заявки
+                document.getElementById('newRequestForm').addEventListener('submit', createRequest);
+                
+                // Кнопки добавления питомца
+                document.getElementById('addPetBtn').addEventListener('click', showAddPetModal);
+                document.getElementById('addNewPetBtn').addEventListener('click', showAddPetModal);
+                document.getElementById('addFirstPetBtn').addEventListener('click', showAddPetModal);
+                
+                // Кнопка редактирования профиля
+                document.getElementById('editProfileBtn').addEventListener('click', editProfile);
+                
+                // Модальные окна - закрытие
+                document.getElementById('closeViewModal').addEventListener('click', hideViewModal);
+                document.getElementById('closeViewModalBtn').addEventListener('click', hideViewModal);
+                
+                document.getElementById('closePetModal').addEventListener('click', hidePetModal);
+                document.getElementById('cancelPetBtn').addEventListener('click', hidePetModal);
+                
+                document.getElementById('closeConfirmModal').addEventListener('click', hideConfirmModal);
+                document.getElementById('cancelConfirmBtn').addEventListener('click', hideConfirmModal);
+                
+                // Сохранение питомца
+                document.getElementById('savePetBtn').addEventListener('click', savePet);
+                
+                // Подтверждение удаления
+                document.getElementById('confirmDeleteBtn').addEventListener('click', deleteRequest);
+                
+                // Клик на фон модальных окон
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            if (this.id === 'viewRequestModal') hideViewModal();
+                            if (this.id === 'addPetModal') hidePetModal();
+                            if (this.id === 'confirmModal') hideConfirmModal();
+                        }
+                    });
+                });
+            }
+            
+            // Загрузка данных пользователя
+            function loadUserData() {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const users = JSON.parse(localStorage.getItem('vetClinicUsers') || '[]');
+                
+                // Если currentUser пустой, ищем пользователя по логину из localStorage
+                if (!currentUser.id) {
+                    const username = localStorage.getItem('vetClinicUsername');
+                    const foundUser = users.find(u => u.username === username);
+                    
+                    if (foundUser) {
+                        localStorage.setItem('currentUser', JSON.stringify(foundUser));
+                        updateUserDisplay(foundUser);
+                    }
+                } else {
+                    updateUserDisplay(currentUser);
+                }
+                
+                // Обновление статистики
+                updateUserStats();
+            }
+            
+            // Обновление отображения пользователя
+            function updateUserDisplay(user) {
+                const firstName = user.fullName ? user.fullName.split(' ')[0] : 'Пользователь';
+                const firstLetter = firstName.charAt(0).toUpperCase();
+                
+                // Обновляем аватары
+                document.getElementById('userAvatar').textContent = firstLetter;
+                document.getElementById('profileAvatar').textContent = firstLetter;
+                
+                // Обновляем имена
+                document.getElementById('userName').textContent = user.fullName || 'Пользователь';
+                document.getElementById('profileName').textContent = user.fullName || 'Пользователь';
+                document.getElementById('profileFullName').textContent = user.fullName || 'Не указано';
+                
+                // Обновляем email
+                document.getElementById('profileEmail').textContent = user.email || 'Не указан';
+                document.getElementById('profileUserEmail').textContent = user.email || 'Не указан';
+                
+                // Обновляем логин
+                document.getElementById('profileUsername').textContent = user.username || 'Не указан';
+                
+                // Обновляем телефон
+                document.getElementById('profilePhone').textContent = user.phone || '+7 (XXX) XXX-XX-XX';
+                
+                // Обновляем дату регистрации
+                if (user.registrationDate) {
+                    const date = new Date(user.registrationDate);
+                    const formattedDate = date.toLocaleDateString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric'
+                    });
+                    document.getElementById('profileRegDate').textContent = formattedDate;
+                }
+            }
+            
+            // Обновление статистики пользователя
+            function updateUserStats() {
+                const requests = JSON.parse(localStorage.getItem('vetClinicRequests') || '[]');
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const userId = currentUser.id || 2;
+                
+                // Фильтруем заявки текущего пользователя
+                const userRequests = requests.filter(r => r.userId === userId);
+                
+                // Подсчет статистики
+                const total = userRequests.length;
+                const newCount = userRequests.filter(r => r.status === 'Новая').length;
+                const inProgressCount = userRequests.filter(r => r.status === 'В обработке').length;
+                const resolvedCount = userRequests.filter(r => r.status === 'Решена').length;
+                const rejectedCount = userRequests.filter(r => r.status === 'Отклонена').length;
+                const activeCount = newCount + inProgressCount;
+                
+                // Обновление счетчиков в боковом меню
+                document.getElementById('totalRequests').textContent = total;
+                document.getElementById('activeRequests').textContent = activeCount;
+                
+                // Обновление счетчиков на главной вкладке
+                document.getElementById('newRequestsCount').textContent = newCount;
+                document.getElementById('inProgressRequestsCount').textContent = inProgressCount;
+                document.getElementById('resolvedRequestsCount').textContent = resolvedCount;
+                document.getElementById('rejectedRequestsCount').textContent = rejectedCount;
+                
+                // Обновление статистики в профиле
+                document.getElementById('profileTotalRequests').textContent = total;
+                document.getElementById('profileActiveRequests').textContent = activeCount;
+                document.getElementById('profileResolvedRequests').textContent = resolvedCount;
+                
+                // Анимация счетчиков
+                animateCounter('totalRequests', total);
+                animateCounter('activeRequests', activeCount);
+            }
+            
+            // Анимация счетчика
+            function animateCounter(elementId, targetValue) {
+                const element = document.getElementById(elementId);
+                const currentValue = parseInt(element.textContent) || 0;
+                
+                if (currentValue === targetValue) return;
+                
+                const duration = 500;
+                const startTime = performance.now();
+                const startValue = currentValue;
+                
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    const easeProgress = 1 - Math.pow(1 - progress, 3);
+                    const value = Math.floor(startValue + (targetValue - startValue) * easeProgress);
+                    element.textContent = value;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                }
+                
+                requestAnimationFrame(updateCounter);
+            }
+            
+            // Загрузка заявок
+            function loadRequests() {
+                const requests = JSON.parse(localStorage.getItem('vetClinicRequests') || '[]');
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const userId = currentUser.id || 2;
+                
+                // Фильтруем заявки текущего пользователя
+                let userRequests = requests.filter(r => r.userId === userId);
+                
+                // Применяем фильтры статуса
+                const statusFilter = document.getElementById('statusFilter').value;
+                if (statusFilter !== 'all') {
+                    userRequests = userRequests.filter(r => r.status === statusFilter);
+                }
+                
+                // Применяем фильтры даты
+                const dateFilter = document.getElementById('dateFilter').value;
+                if (dateFilter !== 'all') {
+                    const now = new Date();
+                    let startDate = new Date();
+                    
+                    switch(dateFilter) {
+                        case 'today':
+                            startDate.setHours(0, 0, 0, 0);
+                            break;
+                        case 'week':
+                            startDate.setDate(now.getDate() - 7);
+                            break;
+                        case 'month':
+                            startDate.setMonth(now.getMonth() - 1);
+                            break;
+                    }
+                    
+                    userRequests = userRequests.filter(r => {
+                        const requestDate = new Date(r.createdAt);
+                        return requestDate >= startDate;
+                    });
+                }
+                
+                // Сортировка по дате (новые сверху)
+                userRequests.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                
+                // Обновление таблицы всех заявок
+                updateRequestsTable(userRequests);
+                
+                // Обновление таблицы последних заявок (первые 5)
+                const recentRequests = userRequests.slice(0, 5);
+                updateRecentRequestsTable(recentRequests);
+                
+                // Обновление статистики
+                updateUserStats();
+            }
+            
+            // Обновление таблицы всех заявок
+            function updateRequestsTable(requests) {
+                const tbody = document.getElementById('requestsTableBody');
+                const noRequestsMessage = document.getElementById('noRequestsMessage');
+                
+                tbody.innerHTML = '';
+                
+                if (requests.length === 0) {
+                    noRequestsMessage.style.display = 'block';
+                    return;
+                }
+                
+                noRequestsMessage.style.display = 'none';
+                
+                requests.forEach(request => {
+                    const row = document.createElement('tr');
+                    const date = new Date(request.createdAt);
+                    const formattedDate = date.toLocaleDateString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    // Определение класса статуса
+                    let statusClass = '';
+                    switch(request.status) {
+                        case 'Новая': statusClass = 'status-new'; break;
+                        case 'В обработке': statusClass = 'status-in-progress'; break;
+                        case 'Решена': statusClass = 'status-resolved'; break;
+                        case 'Отклонена': statusClass = 'status-rejected'; break;
+                    }
+                    
+                    // Обрезаем описание для таблицы
+                    const shortDescription = request.description.length > 50 
+                        ? request.description.substring(0, 50) + '...' 
+                        : request.description;
+                    
+                    row.innerHTML = `
+                        <td>${request.id}</td>
+                        <td>${formattedDate}</td>
+                        <td>${request.title}</td>
+                        <td>${request.categoryName}</td>
+                        <td title="${request.description}">${shortDescription}</td>
+                        <td><span class="status-badge ${statusClass}">${request.status}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn view" onclick="viewRequest(${request.id})">
+                                    <i class="fas fa-eye"></i> Просмотр
+                                </button>
+                                ${request.status === 'Новая' || request.status === 'В обработке' ? `
+                                    <button class="action-btn delete" onclick="confirmDeleteRequest(${request.id})">
+                                        <i class="fas fa-trash"></i> Удалить
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Обновление таблицы последних заявок
+            function updateRecentRequestsTable(requests) {
+                const tbody = document.getElementById('recentRequestsTableBody');
+                const noRecentRequestsMessage = document.getElementById('noRecentRequestsMessage');
+                
+                tbody.innerHTML = '';
+                
+                if (requests.length === 0) {
+                    noRecentRequestsMessage.style.display = 'block';
+                    return;
+                }
+                
+                noRecentRequestsMessage.style.display = 'none';
+                
+                requests.forEach(request => {
+                    const row = document.createElement('tr');
+                    const date = new Date(request.createdAt);
+                    const formattedDate = date.toLocaleDateString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric'
+                    });
+                    
+                    // Определение класса статуса
+                    let statusClass = '';
+                    switch(request.status) {
+                        case 'Новая': statusClass = 'status-new'; break;
+                        case 'В обработке': statusClass = 'status-in-progress'; break;
+                        case 'Решена': statusClass = 'status-resolved'; break;
+                        case 'Отклонена': statusClass = 'status-rejected'; break;
+                    }
+                    
+                    row.innerHTML = `
+                        <td>${request.id}</td>
+                        <td>${formattedDate}</td>
+                        <td>${request.title}</td>
+                        <td>${request.categoryName}</td>
+                        <td><span class="status-badge ${statusClass}">${request.status}</span></td>
+                        <td>
+                            <button class="action-btn view" onclick="viewRequest(${request.id})">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </button>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Загрузка категорий
+            function loadCategories() {
+                const categories = JSON.parse(localStorage.getItem('vetClinicCategories') || '[]');
+                const categorySelect = document.getElementById('requestCategory');
+                
+                // Очищаем select
+                while (categorySelect.options.length > 1) {
+                    categorySelect.remove(1);
+                }
+                
+                // Добавляем категории
+                categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.name;
+                    categorySelect.appendChild(option);
+                });
+            }
+            
+            // Загрузка питомцев
+            function loadPets() {
+                const pets = JSON.parse(localStorage.getItem('vetClinicPets') || '[]');
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const userId = currentUser.id || 2;
+                
+                // Фильтруем питомцев текущего пользователя
+                const userPets = pets.filter(p => p.userId === userId);
+                
+                // Обновление select в форме
+                updatePetsSelect(userPets);
+                
+                // Обновление списка питомцев
+                updatePetsList(userPets);
+            }
+            
+            // Обновление select с питомцами
+            function updatePetsSelect(pets) {
+                const petSelect = document.getElementById('petSelect');
+                
+                // Сохраняем выбранное значение
+                const selectedValue = petSelect.value;
+                
+                // Очищаем select (кроме первого option)
+                while (petSelect.options.length > 1) {
+                    petSelect.remove(1);
+                }
+                
+                // Добавляем питомцев
+                pets.forEach(pet => {
+                    const option = document.createElement('option');
+                    option.value = pet.id;
+                    option.textContent = `${pet.name} (${pet.typeName})`;
+                    petSelect.appendChild(option);
+                });
+                
+                // Восстанавливаем выбранное значение
+                petSelect.value = selectedValue;
+            }
+            
+            // Обновление списка питомцев
+            function updatePetsList(pets) {
+                const petsList = document.getElementById('petsList');
+                const noPetsMessage = document.getElementById('noPetsMessage');
+                
+                petsList.innerHTML = '';
+                
+                if (pets.length === 0) {
+                    noPetsMessage.style.display = 'block';
+                    return;
+                }
+                
+                noPetsMessage.style.display = 'none';
+                
+                pets.forEach(pet => {
+                    const petCard = document.createElement('div');
+                    petCard.className = 'info-card';
+                    petCard.style.cursor = 'pointer';
+                    petCard.style.transition = 'transform 0.3s ease';
+                    
+                    petCard.addEventListener('mouseenter', () => {
+                        petCard.style.transform = 'translateY(-5px)';
+                    });
+                    
+                    petCard.addEventListener('mouseleave', () => {
+                        petCard.style.transform = 'translateY(0)';
+                    });
+                    
+                    petCard.addEventListener('click', () => {
+                        // Можно добавить просмотр подробной информации о питомце
+                        alert(`Питомец: ${pet.name}\nВид: ${pet.typeName}\nПорода: ${pet.breed || 'Не указана'}\nВозраст: ${pet.age || 'Не указан'} лет\nВес: ${pet.weight || 'Не указан'} кг`);
+                    });
+                    
+                    // Иконка в зависимости от типа животного
+                    let icon = 'fa-paw';
+                    switch(pet.type) {
+                        case 'dog': icon = 'fa-dog'; break;
+                        case 'cat': icon = 'fa-cat'; break;
+                        case 'bird': icon = 'fa-dove'; break;
+                        case 'rodent': icon = 'fa-otter'; break;
+                        case 'reptile': icon = 'fa-dragon'; break;
+                    }
+                    
+                    petCard.innerHTML = `
+                        <h4 class="info-card-title">
+                            <i class="fas ${icon}"></i> ${pet.name}
+                        </h4>
+                        <div class="info-item">
+                            <span class="info-label">Вид:</span>
+                            <span class="info-value">${pet.typeName}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Порода:</span>
+                            <span class="info-value">${pet.breed || 'Не указана'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Возраст:</span>
+                            <span class="info-value">${pet.age || 'Не указан'} лет</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Вес:</span>
+                            <span class="info-value">${pet.weight || 'Не указан'} кг</span>
+                        </div>
+                    `;
+                    
+                    petsList.appendChild(petCard);
+                });
+            }
+            
+            // Загрузка истории посещений
+            function loadHistory() {
+                const history = JSON.parse(localStorage.getItem('vetClinicHistory') || '[]');
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const userId = currentUser.id || 2;
+                
+                // Фильтруем историю текущего пользователя
+                const userHistory = history.filter(h => h.userId === userId);
+                
+                // Сортировка по дате (новые сверху)
+                userHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                updateHistoryTable(userHistory);
+            }
+            
+            // Обновление таблицы истории
+            function updateHistoryTable(history) {
+                const tbody = document.getElementById('historyTableBody');
+                const noHistoryMessage = document.getElementById('noHistoryMessage');
+                
+                tbody.innerHTML = '';
+                
+                if (history.length === 0) {
+                    noHistoryMessage.style.display = 'block';
+                    return;
+                }
+                
+                noHistoryMessage.style.display = 'none';
+                
+                history.forEach(visit => {
+                    const row = document.createElement('tr');
+                    const date = new Date(visit.date);
+                    const formattedDate = date.toLocaleDateString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric'
+                    });
+                    
+                    // Обрезаем рекомендации для таблицы
+                    const shortRecommendations = visit.recommendations.length > 50 
+                        ? visit.recommendations.substring(0, 50) + '...' 
+                        : visit.recommendations;
+                    
+                    row.innerHTML = `
+                        <td>${formattedDate}</td>
+                        <td>${visit.service}</td>
+                        <td>${visit.petName}</td>
+                        <td>${visit.doctor}</td>
+                        <td>${visit.diagnosis}</td>
+                        <td title="${visit.recommendations}">${shortRecommendations}</td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Создание новой заявки
+            function createRequest(e) {
+                e.preventDefault();
+                
+                // Валидация формы
+                if (!validateRequestForm()) {
+                    return;
+                }
+                
+                // Получаем данные формы
+                const title = document.getElementById('requestTitle').value.trim();
+                const description = document.getElementById('requestDescription').value.trim();
+                const categoryId = parseInt(document.getElementById('requestCategory').value);
+                const petId = parseInt(document.getElementById('petSelect').value);
+                const urgency = document.getElementById('urgencyLevel').value;
+                
+                // Получаем информацию о категории и питомце
+                const categories = JSON.parse(localStorage.getItem('vetClinicCategories') || '[]');
+                const pets = JSON.parse(localStorage.getItem('vetClinicPets') || '[]');
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                
+                const category = categories.find(c => c.id === categoryId);
+                const pet = pets.find(p => p.id === petId);
+                
+                if (!category || !pet) {
+                    showMessage('Ошибка при создании заявки', 'error');
+                    return;
+                }
+                
+                // Получаем существующие заявки
+                const requests = JSON.parse(localStorage.getItem('vetClinicRequests') || '[]');
+                
+                // Создаем новую заявку
+                const newRequest = {
+                    id: requests.length > 0 ? Math.max(...requests.map(r => r.id)) + 1 : 1,
+                    userId: currentUser.id || 2,
+                    userName: currentUser.fullName || 'Пользователь',
+                    title: title,
+                    description: description,
+                    categoryId: categoryId,
+                    categoryName: category.name,
+                    petId: petId,
+                    petName: pet.name,
+                    status: 'Новая',
+                    urgency: urgency,
+                    createdAt: new Date().toISOString(),
+                    resolvedAt: null,
+                    rejectionReason: null
+                };
+                
+                // Добавляем заявку в список
+                requests.push(newRequest);
+                
+                // Сохраняем в localStorage
+                localStorage.setItem('vetClinicRequests', JSON.stringify(requests));
+                
+                // Показываем сообщение об успехе
+                showMessage(`Заявка #${newRequest.id} успешно создана!`, 'success');
+                
+                // Очищаем форму
+                document.getElementById('newRequestForm').reset();
+                
+                // Обновляем данные
+                loadRequests();
+                
+                // Переключаемся на вкладку с заявками
+                document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                document.querySelector('[data-tab="requests-tab"]').classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById('requests-tab').classList.add('active');
+                
+                updateContentTitle(document.querySelector('[data-tab="requests-tab"]'));
+            }
+            
+            // Валидация формы заявки
+            function validateRequestForm() {
+                let isValid = true;
+                
+                // Валидация названия
+                const title = document.getElementById('requestTitle').value.trim();
+                const titleError = document.getElementById('titleError');
+                
+                if (title.length === 0) {
+                    showError('requestTitle', titleError, 'Введите название заявки');
+                    isValid = false;
+                } else if (title.length < 5) {
+                    showError('requestTitle', titleError, 'Название должно содержать не менее 5 символов');
+                    isValid = false;
+                } else {
+                    showSuccess('requestTitle', titleError);
+                }
+                
+                // Валидация описания
+                const description = document.getElementById('requestDescription').value.trim();
+                const descriptionError = document.getElementById('descriptionError');
+                
+                if (description.length === 0) {
+                    showError('requestDescription', descriptionError, 'Введите описание проблемы');
+                    isValid = false;
+                } else if (description.length < 10) {
+                    showError('requestDescription', descriptionError, 'Описание должно содержать не менее 10 символов');
+                    isValid = false;
+                } else {
+                    showSuccess('requestDescription', descriptionError);
+                }
+                
+                // Валидация категории
+                const category = document.getElementById('requestCategory').value;
+                const categoryError = document.getElementById('categoryError');
+                
+                if (category === '') {
+                    showError('requestCategory', categoryError, 'Выберите категорию');
+                    isValid = false;
+                } else {
+                    showSuccess('requestCategory', categoryError);
+                }
+                
+                // Валидация питомца
+                const pet = document.getElementById('petSelect').value;
+                const petError = document.getElementById('petError');
+                
+                if (pet === '') {
+                    showError('petSelect', petError, 'Выберите питомца');
+                    isValid = false;
+                } else {
+                    showSuccess('petSelect', petError);
+                }
+                
+                return isValid;
+            }
+            
+            // Просмотр заявки
+            window.viewRequest = function(requestId) {
+                const requests = JSON.parse(localStorage.getItem('vetClinicRequests') || '[]');
+                const request = requests.find(r => r.id === requestId);
+                
+                if (!request) {
+                    showMessage('Заявка не найдена', 'error');
+                    return;
+                }
+                
+                // Заполняем модальное окно
+                document.getElementById('modalRequestId').textContent = request.id;
+                
+                const date = new Date(request.createdAt);
+                const formattedDate = date.toLocaleDateString('ru-RU', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let resolvedDate = '';
+                if (request.resolvedAt) {
+                    const resolved = new Date(request.resolvedAt);
+                    resolvedDate = resolved.toLocaleDateString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+                
+                // Определение класса статуса
+                let statusClass = '';
+                switch(request.status) {
+                    case 'Новая': statusClass = 'status-new'; break;
+                    case 'В обработке': statusClass = 'status-in-progress'; break;
+                    case 'Решена': statusClass = 'status-resolved'; break;
+                    case 'Отклонена': statusClass = 'status-rejected'; break;
+                }
+                
+                // Определение иконки срочности
+                let urgencyIcon = 'fa-clock';
+                let urgencyText = 'Обычная';
+                if (request.urgency === 'high') {
+                    urgencyIcon = 'fa-exclamation-triangle';
+                    urgencyText = 'Высокая';
+                } else if (request.urgency === 'emergency') {
+                    urgencyIcon = 'fa-ambulance';
+                    urgencyText = 'Экстренная';
+                }
+                
+                const content = document.getElementById('requestDetailsContent');
+                content.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
+                            <div>
+                                <h4 style="margin: 0 0 10px; color: var(--dark-color);">${request.title}</h4>
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                                    <span class="status-badge ${statusClass}">${request.status}</span>
+                                    <span style="display: flex; align-items: center; gap: 5px; color: var(--gray-color);">
+                                        <i class="fas ${urgencyIcon}"></i> ${urgencyText}
+                                    </span>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: var(--gray-color); font-size: 0.9rem;">Создана</div>
+                                <div style="font-weight: 600;">${formattedDate}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+                            <div>
+                                <strong style="color: var(--dark-color);">Категория:</strong>
+                                <div style="margin-top: 5px;">${request.categoryName}</div>
+                            </div>
+                            
+                            <div>
+                                <strong style="color: var(--dark-color);">Питомец:</strong>
+                                <div style="margin-top: 5px;">${request.petName}</div>
+                            </div>
+                            
+                            <div>
+                                <strong style="color: var(--dark-color);">Описание проблемы:</strong>
+                                <div style="margin-top: 5px; padding: 10px; background-color: #f8f9fa; border-radius: 4px;">
+                                    ${request.description}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${request.status === 'Решена' || request.status === 'Отклонена' ? `
+                            <div style="padding: 15px; background-color: #f8f9fa; border-radius: 4px;">
+                                <strong style="color: var(--dark-color);">
+                                    ${request.status === 'Решена' ? 'Дата решения:' : 'Дата отклонения:'}
+                                </strong>
+                                <div style="margin-top: 5px;">${resolvedDate}</div>
+                                
+                                ${request.status === 'Отклонена' && request.rejectionReason ? `
+                                    <div style="margin-top: 10px;">
+                                        <strong style="color: var(--dark-color);">Причина отказа:</strong>
+                                        <div style="margin-top: 5px; padding: 10px; background-color: #fff; border-radius: 4px;">
+                                            ${request.rejectionReason}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                // Показываем кнопку удаления только для заявок со статусом "Новая" или "В обработке"
+                const deleteBtn = document.getElementById('deleteRequestBtn');
+                if (request.status === 'Новая' || request.status === 'В обработке') {
+                    deleteBtn.style.display = 'block';
+                    deleteBtn.setAttribute('data-request-id', requestId);
+                } else {
+                    deleteBtn.style.display = 'none';
+                }
+                
+                // Показываем модальное окно
+                document.getElementById('viewRequestModal').classList.add('show');
+                document.body.style.overflow = 'hidden';
+            };
+            
+            // Подтверждение удаления заявки
+            window.confirmDeleteRequest = function(requestId) {
+                const requests = JSON.parse(localStorage.getItem('vetClinicRequests') || '[]');
+                const request = requests.find(r => r.id === requestId);
+                
+                if (!request) {
+                    showMessage('Заявка не найдена', 'error');
+                    return;
+                }
+                
+                // Проверяем, можно ли удалить заявку (только со статусом "Новая" или "В обработке")
+                if (request.status === 'Решена' || request.status === 'Отклонена') {
+                    showMessage('Нельзя удалить заявку со статусом "' + request.status + '"', 'error');
+                    return;
+                }
+                
+                // Заполняем сообщение подтверждения
+                document.getElementById('confirmMessage').textContent = 
+                    `Вы уверены, что хотите удалить заявку #${requestId} "${request.title}"? Это действие нельзя отменить.`;
+                
+                // Сохраняем ID заявки в кнопке удаления
+                document.getElementById('confirmDeleteBtn').setAttribute('data-request-id', requestId);
+                
+                // Показываем модальное окно подтверждения
+                document.getElementById('confirmModal').classList.add('show');
+                document.body.style.overflow = 'hidden';
+            };
+            
+            // Удаление заявки
+            function deleteRequest() {
+                const requestId = parseInt(document.getElementById('confirmDeleteBtn').getAttribute('data-request-id'));
+                
+                const requests = JSON.parse(localStorage.getItem('vetClinicRequests') || '[]');
+                const requestIndex = requests.findIndex(r => r.id === requestId);
+                
+                if (requestIndex === -1) {
+                    showMessage('Заявка не найдена', 'error');
+                    return;
+                }
+                
+                // Удаляем заявку
+                requests.splice(requestIndex, 1);
+                
+                // Сохраняем изменения
+                localStorage.setItem('vetClinicRequests', JSON.stringify(requests));
+                
+                // Закрываем модальные окна
+                hideViewModal();
+                hideConfirmModal();
+                
+                // Показываем сообщение об успехе
+                showMessage(`Заявка #${requestId} успешно удалена`, 'success');
+                
+                // Обновляем данные
+                loadRequests();
+            }
+            
+            // Показать модальное окно добавления питомца
+            function showAddPetModal() {
+                document.getElementById('addPetForm').reset();
+                document.getElementById('addPetModal').classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Скрыть модальное окно добавления питомца
+            function hidePetModal() {
+                document.getElementById('addPetModal').classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Сохранение питомца
+            function savePet() {
+                // Валидация формы
+                const name = document.getElementById('petName').value.trim();
+                const type = document.getElementById('petType').value;
+                
+                if (!name || !type) {
+                    showMessage('Заполните обязательные поля', 'error');
+                    return;
+                }
+                
+                // Получаем данные формы
+                const petData = {
+                    name: name,
+                    type: type,
+                    typeName: getPetTypeName(type),
+                    breed: document.getElementById('petBreed').value.trim(),
+                    age: parseFloat(document.getElementById('petAge').value) || null,
+                    weight: parseFloat(document.getElementById('petWeight').value) || null,
+                    color: document.getElementById('petColor').value.trim()
+                };
+                
+                // Получаем текущего пользователя
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const userId = currentUser.id || 2;
+                
+                // Получаем существующих питомцев
+                const pets = JSON.parse(localStorage.getItem('vetClinicPets') || '[]');
+                
+                // Создаем нового питомца
+                const newPet = {
+                    id: pets.length > 0 ? Math.max(...pets.map(p => p.id)) + 1 : 1,
+                    userId: userId,
+                    ...petData,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Добавляем питомца в список
+                pets.push(newPet);
+                
+                // Сохраняем в localStorage
+                localStorage.setItem('vetClinicPets', JSON.stringify(pets));
+                
+                // Закрываем модальное окно
+                hidePetModal();
+                
+                // Показываем сообщение об успехе
+                showMessage(`Питомец "${newPet.name}" успешно добавлен`, 'success');
+                
+                // Обновляем данные
+                loadPets();
+            }
+            
+            // Получение названия типа питомца
+            function getPetTypeName(type) {
+                const types = {
+                    'dog': 'Собака',
+                    'cat': 'Кошка',
+                    'bird': 'Птица',
+                    'rodent': 'Грызун',
+                    'reptile': 'Рептилия',
+                    'other': 'Другое'
+                };
+                
+                return types[type] || 'Другое';
+            }
+            
+            // Скрыть модальное окно просмотра
+            function hideViewModal() {
+                document.getElementById('viewRequestModal').classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Скрыть модальное окно подтверждения
+            function hideConfirmModal() {
+                document.getElementById('confirmModal').classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Редактирование профиля
+            function editProfile() {
+                // В реальном проекте здесь будет форма редактирования профиля
+                alert('Функция редактирования профиля будет доступна в следующем обновлении');
+            }
+            
+            // Обновление заголовка контента
+            function updateContentTitle(menuLink) {
+                const icon = menuLink.querySelector('i').className;
+                const text = menuLink.textContent.trim();
+                
+                document.querySelector('.content-title').innerHTML = `
+                    <i class="${icon}"></i> ${text}
+                `;
+            }
+            
+            // Показать сообщение
+            function showMessage(text, type) {
+                const messageElement = type === 'success' 
+                    ? document.getElementById('successMessage') 
+                    : document.getElementById('errorMessage');
+                    
+                const textElement = type === 'success'
+                    ? document.getElementById('successMessageText')
+                    : document.getElementById('errorMessageText');
+                
+                textElement.textContent = text;
+                messageElement.classList.add('show');
+                
+                // Автоматически скрываем через 5 секунд
+                setTimeout(() => {
+                    messageElement.classList.remove('show');
+                }, 5000);
+            }
+            
+            // Показать ошибку
+            function showError(inputId, errorElement, message) {
+                const input = document.getElementById(inputId);
+                input.classList.remove('success');
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('error');
+            }
+            
+            // Показать успех
+            function showSuccess(inputId, errorElement) {
+                const input = document.getElementById(inputId);
+                input.classList.remove('error');
+                input.classList.add('success');
+                errorElement.textContent = '';
+                errorElement.classList.remove('error');
+            }
+            
+            // Выход из системы
+            function logout() {
+                if (confirm('Вы уверены, что хотите выйти?')) {
+                    localStorage.removeItem('vetClinicLoggedIn');
+                    localStorage.removeItem('vetClinicUserRole');
+                    localStorage.removeItem('vetClinicUsername');
+                    localStorage.removeItem('vetClinicFullName');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+            
+            // Обновление года в футере
+            const copyrightElement = document.querySelector('.copyright');
+            if (copyrightElement) {
+                const currentYear = new Date().getFullYear();
+                copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2023', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>

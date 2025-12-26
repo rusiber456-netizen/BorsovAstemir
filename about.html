@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника "Добрый Доктор" | О клинике</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="logo/logo.png">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a9fbf;
+            --secondary-color: #ff8c42;
+            --accent-color: #8fc93a;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Шапка */
+        .header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Логотип */
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-color);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Навигация для компьютеров */
+        .desktop-nav {
+            display: none;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .desktop-nav li {
+            margin-left: 20px;
+        }
+
+        .desktop-nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .desktop-nav a:hover, .desktop-nav a.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a8cab;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu-toggle {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        /* Хлебные крошки */
+        .breadcrumbs {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs span {
+            color: var(--gray-color);
+        }
+
+        /* Герой-секция о клинике */
+        .about-hero {
+            background: linear-gradient(135deg, rgba(74, 159, 191, 0.1), rgba(143, 201, 58, 0.1));
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Блок миссии */
+        .mission-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        @media (min-width: 768px) {
+            .mission-section {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .mission-content {
+            flex: 1;
+        }
+
+        .mission-title {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+
+        .mission-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .mission-image img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .mission-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Преимущества */
+        .advantages-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .advantages-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .advantage-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .advantage-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .advantage-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .advantage-text {
+            color: var(--gray-color);
+        }
+
+        /* История клиники */
+        .history-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .history-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .history-timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-event {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+
+        /* Команда врачей */
+        .team-section {
+            margin-bottom: 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .team-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .team-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .team-position {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .team-description {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Оборудование */
+        .equipment-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .equipment-card {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .equipment-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .equipment-content {
+            flex: 1;
+        }
+
+        .equipment-title {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .equipment-text {
+            color: var(--gray-color);
+        }
+
+        /* Ценности */
+        .values-section {
+            margin-bottom: 40px;
+        }
+
+        .values-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .values-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .value-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .value-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .value-content h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .value-content p {
+            color: var(--gray-color);
+        }
+
+        /* Контакты в подвале */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            color: var(--gray-color);
+        }
+
+        .contact-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-contacts li, .footer-links li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .footer-contacts i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .dev-info {
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Медиазапросы для компьютеров (от 1200px) */
+        @media (min-width: 1200px) {
+            .desktop-nav {
+                display: block;
+            }
+            
+            .mobile-menu-toggle {
+                display: none;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 767px) {
+            .about-hero {
+                padding: 20px;
+            }
+            
+            .about-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .about-hero p {
+                font-size: 1rem;
+            }
+            
+            .mission-section {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Карусель для врачей на мобильных */
+        .team-carousel {
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        @media (max-width: 767px) {
+            .team-grid {
+                display: none;
+            }
+            
+            .team-carousel {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Логотип -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="logo-img">
+                    <span class="logo-text">Добрый Доктор</span>
+                </a>
+            </div>
+
+            <!-- Навигация для компьютеров -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> О клинике</a></li>
+                    <li><a href="services.html"><i class="fas fa-stethoscope"></i> Услуги</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-phone"></i> Контакты</a></li>
+                    <!-- Кнопки авторизации -->
+                    <div class="auth-buttons">
+                        <a href="auth.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Вход</a>
+                        <a href="register.html" class="btn btn-register"><i class="fas fa-user-plus"></i> Регистрация</a>
+                    </div>
+                </ul>
+            </nav>
+
+            <!-- Иконка меню для мобильных -->
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Хлебные крошки -->
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / <span>О клинике</span>
+            </div>
+
+            <!-- Герой-секция -->
+            <section class="about-hero fade-in">
+                <h1><i class="fas fa-heart"></i> Ветеринарная клиника "Добрый Доктор"</h1>
+                <p>Более 10 лет мы заботимся о здоровье ваших питомцев, предоставляя качественную ветеринарную помощь с любовью и профессионализмом</p>
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-phone"></i> Записаться на прием</a>
+            </section>
+
+            <!-- Миссия клиники -->
+            <section class="mission-section fade-in">
+                <div class="mission-content">
+                    <h2 class="mission-title"><i class="fas fa-bullseye"></i> Наша миссия</h2>
+                    <p class="mission-text">Мы стремимся обеспечить высочайший уровень ветеринарной помощи, используя современные технологии и индивидуальный подход к каждому пациенту. Наша цель - не просто лечить, а заботиться о качестве жизни ваших питомцев на всех этапах.</p>
+                    <p class="mission-text">Мы верим, что здоровье животных - это основа счастливой жизни их владельцев, поэтому мы работаем с полной отдачей и любовью к нашим пушистым пациентам.</p>
+                </div>
+
+            </section>
+
+            <!-- Преимущества -->
+            <section class="advantages-section fade-in">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="advantage-title">Работаем 24/7</h3>
+                        <p class="advantage-text">Круглосуточная помощь в экстренных случаях. Всегда готовы помочь вашему питомцу в любое время суток.</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="advantage-title">Опытные врачи</h3>
+                        <p class="advantage-text">В нашей команде работают специалисты с высшим образованием и многолетним опытом работы с животными.</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-medkit"></i>
+                        </div>
+                        <h3 class="advantage-title">Современное оборудование</h3>
+                        <p class="advantage-text">Используем передовое диагностическое и хирургическое оборудование европейского качества.</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="advantage-title">Гарантия качества</h3>
+                        <p class="advantage-text">Все услуги оказываются в соответствии с международными стандартами ветеринарной помощи.</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="advantage-title">Комфортные условия</h3>
+                        <p class="advantage-text">Просторные помещения, отдельные палаты для животных и зона ожидания для владельцев.</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="advantage-title">Индивидуальный подход</h3>
+                        <p class="advantage-text">Для каждого питомца разрабатывается индивидуальная программа лечения и реабилитации.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- История клиники -->
+            <section class="history-section fade-in">
+                <h2 class="section-title">История клиники</h2>
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010</div>
+                        <div class="timeline-event">Основание ветеринарной клиники "Добрый Доктор"</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-event">Открытие отделения экстренной помощи</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-event">Внедрение цифровой системы ведения истории болезней</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-event">Модернизация хирургического отделения</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-event">Открытие отделения реабилитации животных</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-event">Запуск онлайн-системы записи и консультаций</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Команда врачей -->
+            <section class="team-section fade-in">
+                <h2 class="section-title">Наша команда</h2>
+                
+                <!-- Карусель для мобильных -->
+                <div class="team-carousel">
+                    <div class="carousel-container" id="teamCarousel">
+                        <!-- Карточки будут добавлены через JavaScript -->
+                    </div>
+                    <button class="carousel-btn prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Сетка для компьютеров -->
+                <div class="team-grid">
+                    <div class="team-card">
+                        
+                        <div class="team-info">
+                            <h3 class="team-name">Иванов Иван</h3>
+                            <p class="team-position">Главный врач-хирург</p>
+                            <p class="team-description">Опыт работы 15 лет. Специализация - сложные хирургические операции. Кандидат ветеринарных наук.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        
+                        <div class="team-info">
+                            <h3 class="team-name">Петрова Мария</h3>
+                            <p class="team-position">Врач-терапевт</p>
+                            <p class="team-description">Опыт работы 12 лет. Специализация - внутренние болезни, гастроэнтерология. Член Европейской ассоциации ветеринаров.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                       
+                        <div class="team-info">
+                            <h3 class="team-name">Сидорова Анна</h3>
+                            <p class="team-position">Врач-диагност</p>
+                            <p class="team-description">Опыт работы 10 лет. Специализация - УЗИ-диагностика, рентгенология. Сертифицированный специалист по диагностике.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                       
+                        <div class="team-info">
+                            <h3 class="team-name">Кузнецов Алексей</h3>
+                            <p class="team-position">Врач-реабилитолог</p>
+                            <p class="team-description">Опыт работы 8 лет. Специализация - физиотерапия, восстановительное лечение. Разработчик уникальных программ реабилитации.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Оборудование -->
+            <section class="equipment-section fade-in">
+                <h2 class="section-title">Современное оборудование</h2>
+                <div class="equipment-grid">
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-x-ray"></i>
+                        </div>
+                        <div class="equipment-content">
+                            <h3 class="equipment-title">Цифровой рентген</h3>
+                            <p class="equipment-text">Высокоточный цифровой рентгеновский аппарат последнего поколения позволяет получать четкие снимки с минимальной дозой облучения.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <div class="equipment-content">
+                            <h3 class="equipment-title">УЗИ экспертного класса</h3>
+                            <p class="equipment-text">Современный ультразвуковой сканер с допплерографией для точной диагностики внутренних органов и систем.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="equipment-content">
+                            <h3 class="equipment-title">Лаборатория</h3>
+                            <p class="equipment-text">Собственная лаборатория с автоматическими анализаторами для быстрого получения результатов исследований.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="equipment-content">
+                            <h3 class="equipment-title">Кардиомониторы</h3>
+                            <p class="equipment-text">Многофункциональные мониторы для контроля жизненных показателей во время операций и реанимации.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ценности -->
+            <section class="values-section fade-in">
+                <h2 class="section-title">Наши ценности</h2>
+                <div class="values-list">
+                    <div class="value-item">
+                        <div class="value-number">1</div>
+                        <div class="value-content">
+                            <h3>Профессионализм</h3>
+                            <p>Постоянное обучение и повышение квалификации наших специалистов. Использование только проверенных методов лечения.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-number">2</div>
+                        <div class="value-content">
+                            <h3>Забота</h3>
+                            <p>Индивидуальный подход к каждому питомцу и его владельцу. Создание комфортной и безопасной среды для животных.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-number">3</div>
+                        <div class="value-content">
+                            <h3>Ответственность</h3>
+                            <p>Мы берем на себя ответственность за здоровье и благополучие наших пациентов на всех этапах лечения.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-number">4</div>
+                        <div class="value-content">
+                            <h3>Честность</h3>
+                            <p>Прозрачное ценообразование, честная диагностика и открытое общение с владельцами животных.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Контакты -->
+            <section class="fade-in" id="contact">
+                <h2 class="section-title">Контакты и расположение</h2>
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="contact-title">Адрес</h3>
+                        <p class="contact-info">г. Москва, ул. Ветеринарная, д. 15</p>
+                        <a href="#" class="contact-link">Показать на карте →</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="contact-title">Телефон</h3>
+                        <p class="contact-info">+7 (800) 123-45-67</p>
+                        <p class="contact-info">Круглосуточно, без выходных</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-title">Email</h3>
+                        <p class="contact-info">info@dobrydoctor.ru</p>
+                        <p class="contact-info">Для записей и консультаций</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo/logo.png" alt="Логотип Ветеринарной клиники" class="footer-logo-img">
+                        <span class="footer-logo-text">Ветеринарная клиника "Добрый Доктор"</span>
+                    </div>
+                    <p class="footer-text">Забота о ваших питомцах с 2010 года. Профессиональная ветеринарная помощь с любовью и вниманием к каждому пациенту.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Часы работы</h3>
+                    <ul class="footer-contacts">
+                        <li><i class="fas fa-clock"></i> Круглосуточно</li>
+                        <li><i class="fas fa-calendar"></i> Без выходных</li>
+                        <li><i class="fas fa-ambulance"></i> Экстренная помощь 24/7</li>
+                        <li><i class="fas fa-calendar-check"></i> Прием по записи: 9:00-21:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="auth.html">Вход в систему</a></li>
+                        <li><a href="register.html">Регистрация</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2010-2023 Ветеринарная клиника "Добрый Доктор". Все права защищены.</p>
+                <p class="dev-info">Лицензия № ЛО-77-01-012345 от 12.03.2010</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация мобильного меню
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const desktopNav = document.querySelector('.desktop-nav');
+            
+            if (menuToggle && window.innerWidth < 1200) {
+                menuToggle.addEventListener('click', function() {
+                    if (desktopNav.style.display === 'block') {
+                        desktopNav.style.display = 'none';
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    } else {
+                        desktopNav.style.display = 'block';
+                        menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+                    }
+                });
+                
+                // Скрываем меню при клике на ссылку
+                const navLinks = desktopNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        desktopNav.style.display = 'none';
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+            
+            // Инициализация карусели для команды на мобильных
+            if (window.innerWidth < 768) {
+                initTeamCarousel();
+            }
+            
+            // Плавная прокрутка к якорям
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Анимация при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за всеми секциями
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Функция инициализации карусели
+            function initTeamCarousel() {
+                const carousel = document.getElementById('teamCarousel');
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                
+                if (!carousel) return;
+                
+                // Копируем карточки из сетки в карусель
+                const teamCards = document.querySelectorAll('.team-card');
+                teamCards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    clone.style.minWidth = '100%';
+                    carousel.appendChild(clone);
+                });
+                
+                let currentIndex = 0;
+                const cardCount = teamCards.length;
+                
+                // Функция обновления позиции карусели
+                function updateCarousel() {
+                    carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+                }
+                
+                // Кнопка "назад"
+                prevBtn.addEventListener('click', function() {
+                    currentIndex = (currentIndex - 1 + cardCount) % cardCount;
+                    updateCarousel();
+                });
+                
+                // Кнопка "вперед"
+                nextBtn.addEventListener('click', function() {
+                    currentIndex = (currentIndex + 1) % cardCount;
+                    updateCarousel();
+                });
+                
+                // Автопрокрутка каждые 5 секунд
+                setInterval(function() {
+                    currentIndex = (currentIndex + 1) % cardCount;
+                    updateCarousel();
+                }, 5000);
+                
+                // Инициализация
+                updateCarousel();
+            }
+            
+            // Эффект параллакса для герой-секции
+            window.addEventListener('scroll', function() {
+                const hero = document.querySelector('.about-hero');
+                if (hero) {
+                    const scrolled = window.pageYOffset;
+                    const rate = scrolled * -0.2;
+                    hero.style.transform = `translateY(${rate}px)`;
+                }
+            });
+            
+            // Показать текущий год в футере
+            const copyrightElement = document.querySelector('.copyright');
+            if (copyrightElement) {
+                const currentYear = new Date().getFullYear();
+                copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2023', `2010-${currentYear}`);
+            }
+            
+            // Интерактивная карта (симуляция)
+            document.querySelector('a[href="#"]').addEventListener('click', function(e) {
+                if (this.textContent.includes('карт')) {
+                    e.preventDefault();
+                    alert('Здесь будет открыта карта с расположением клиники.\nАдрес: г. Москва, ул. Ветеринарная, д. 15');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
